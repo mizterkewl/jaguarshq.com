@@ -16,7 +16,7 @@ concurrency:
 jobs:
   build:
     runs-on: macos-15-intel
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
 
@@ -25,7 +25,7 @@ jobs:
 
       - name: Build for iPad simulator and take screenshots
         run: bash ios/build.sh
-        timeout-minutes: 30
+        timeout-minutes: 50
 
       - uses: actions/upload-artifact@v4
         if: always()

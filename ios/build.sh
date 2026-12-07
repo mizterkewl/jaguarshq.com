@@ -30,7 +30,7 @@ print(c[-1]["udid"] if c else "")')
     case "$r" in home|schedule) sleep 35;; *) sleep 18;; esac
     xcrun simctl spawn "$UDID" launchctl list | grep -i teamhub || echo "WARNING: app not running for $r"
     ( xcrun simctl io "$UDID" screenshot "screenshots/ipad13-$r.png" ) & SP=$!
-    for i in $(seq 1 40); do kill -0 $SP 2>/dev/null || break; sleep 1; done
+    for i in $(seq 1 150); do kill -0 $SP 2>/dev/null || break; sleep 1; done
     kill $SP 2>/dev/null && echo "WARNING: screenshot for $r timed out" || true
   done
   ls -la screenshots
