@@ -19,7 +19,7 @@ enum Links {
     static let website = URL(string: "https://jaguarshq.com/")!
     static let donate = URL(string: "https://jaguarshq.com/#support")!
     static let store = URL(string: "https://jaguarshq.com/#store")!
-    static let privacy = URL(string: "https://jaguarshq.com/privacy.html")!
+    static let privacy = URL(string: "https://github.com/mizterkewl/jaguarshq.com/blob/main/ios/PRIVACY.md")!
     static let instagram = URL(string: "https://www.instagram.com/thejaeinc/")!
     static let threads = URL(string: "https://www.threads.com/@thejaeinc")!
     static let youtube = URL(string: "https://www.youtube.com/@thejaeinc")!

@@ -32,7 +32,7 @@ final class TeamWebModel: NSObject, ObservableObject, WKNavigationDelegate, WKUI
     }
 
     func home() { failed = false; loading = true; web.load(URLRequest(url: Links.teamApp)) }
-    func reload() { failed ? home() : web.reload() }
+    func reload() { if failed { home() } else { web.reload() } }
     func back() { if web.canGoBack { web.goBack() } }
 
     @objc private func pulled(_ sender: UIRefreshControl) { reload(); sender.endRefreshing() }
