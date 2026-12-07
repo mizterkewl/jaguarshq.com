@@ -1,0 +1,47 @@
+name: Build Mac app
+
+on:
+  push:
+    branches: [main, mac-app]
+    paths: ['mac/**', '.github/workflows/mac-app.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the app
+        run: bash mac/build.sh
+
+      - name: Check the build
+        run: |
+          APP="mac/build/Jaguars Academy Elite Inc.app"
+          lipo -info "$APP/Contents/MacOS/JaguarsHub"
+          codesign -dv "$APP" 2>&1 | head -5
+          plutil -lint "$APP/Contents/Info.plist"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mac-app
+          path: mac/build/*.zip
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VER=$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' mac/Info.plist)
+          TAG="mac-v$VER"
+          ZIP="mac/build/Jaguars-Academy-Elite-Inc-$VER.zip"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$ZIP" --clobber
+          else
+            gh release create "$TAG" "$ZIP" --target "$GITHUB_SHA" \
+              --title "Jaguars Academy Elite Inc. for Mac $VER" \
+              --notes "The Jaguars team app in its own Mac window. Install with Homebrew: brew tap mizterkewl/jaguars https://github.com/mizterkewl/jaguarshq.com then brew install --cask jaguars-academy-elite-inc"
+          fi
+          shasum -a 256 "$ZIP"
