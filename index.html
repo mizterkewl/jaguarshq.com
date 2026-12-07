@@ -1596,7 +1596,7 @@ function renderSocial(){const L=socList();
  const ic=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${SOCI[k]}</svg>`;
  const ext=x=>x.k==='email'?'':' target="_blank" rel="noopener"';
  if($('csoc'))$('csoc').innerHTML=L.map(x=>`<a class="soc" href="${esc(x.href)}"${ext(x)} style="--k:${SOCK[x.k][1]}"><span class="si">${ic(x.k)}</span><span class="st"><b>${SOCK[x.k][0]}</b><em>${esc(x.sub)}</em></span><span class="sa" aria-hidden="true">↗</span></a>`).join('');
- if($('sfoot'))$('sfoot').innerHTML=`<div class="sfl"><b>Jaguars Academy Elite Inc.</b><span>Co-op City, Bronx, NY · 501(c)(3) nonprofit · Since 2012</span></div><nav class="sfs" aria-label="Social media">${L.map(x=>`<a href="${esc(x.href)}"${ext(x)} style="--k:${SOCK[x.k][1]}" aria-label="${SOCK[x.k][0]}${x.k==='instagram'||x.k==='threads'?' '+esc(C.social.ighandle||''):''}" title="${SOCK[x.k][0]}">${ic(x.k)}</a>`).join('')}</nav><div class="sfc">© ${new Date().getFullYear()} Jaguars Academy Elite Inc.</div>`}
+ if($('sfoot'))$('sfoot').innerHTML=`<div class="sfl"><b>Jaguars Academy Elite Inc.</b><span>Co-op City, Bronx, NY · 501(c)(3) nonprofit · Since 2012</span></div><nav class="sfs" aria-label="Social media">${L.map(x=>`<a href="${esc(x.href)}"${ext(x)} style="--k:${SOCK[x.k][1]}" aria-label="${SOCK[x.k][0]}${x.k==='instagram'||x.k==='threads'?' '+esc(C.social.ighandle||''):''}" title="${SOCK[x.k][0]}">${ic(x.k)}</a>`).join('')}</nav><div class="sfc">© ${new Date().getFullYear()} Jaguars Academy Elite Inc. All rights reserved. Site design, text, photos and videos may not be copied or reused without written permission.</div>`}
 
 /* ---------- locations ---------- */
 const LIMG={truman:'03a553dd74cb3570550b58a807aec317',coop:'f79d9a4e6717d904559132db371b2dc6'};
