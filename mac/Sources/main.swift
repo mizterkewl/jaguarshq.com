@@ -23,6 +23,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, 
     var window: NSWindow!
     var web: WKWebView!
 
+    nonisolated override init() { super.init() }
+
     func applicationDidFinishLaunching(_ notification: Notification) {
         buildMenu()
 
@@ -117,7 +119,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, 
         NSApp.mainMenu = main
     }
 
-    @objc func reload() { web.url == nil ? web.load(URLRequest(url: appURL)) : web.reload() }
+    @objc func reload() { if web.url == nil { web.load(URLRequest(url: appURL)) } else { web.reload() } }
     @objc func goBack() { if web.canGoBack { web.goBack() } }
     @objc func goForward() { if web.canGoForward { web.goForward() } }
     @objc func goHome() { web.load(URLRequest(url: appURL)) }
