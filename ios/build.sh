@@ -6,7 +6,9 @@ cd "$(dirname "$0")"
 xcodegen generate
 xcodebuild -project JaguarsHub.xcodeproj -scheme JaguarsHub -configuration Debug \
   -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
-  -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tail -20
+  -derivedDataPath build CODE_SIGNING_ALLOWED=NO build > build.log 2>&1 || {
+    grep -E "error:|error -|: note:" build.log | sort -u | head -60; exit 1; }
+grep -E "warning:" build.log | sort -u | head -20 || true
 APP="build/Build/Products/Debug-iphonesimulator/JaguarsHub.app"
 test -d "$APP"
 
