@@ -1,0 +1,4 @@
+build/
+screenshots/
+*.xcodeproj/
+build.log
