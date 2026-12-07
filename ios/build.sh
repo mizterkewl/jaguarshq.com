@@ -1,0 +1,32 @@
+#!/bin/bash
+# Builds the iPad app for the simulator and takes App Store screenshots (13-inch iPad, 2064x2752).
+# Needs a Mac with Xcode and XcodeGen (brew install xcodegen). Run: bash ios/build.sh
+set -euo pipefail
+cd "$(dirname "$0")"
+xcodegen generate
+xcodebuild -project JaguarsHub.xcodeproj -scheme JaguarsHub -configuration Debug \
+  -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+  -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tail -20
+APP="build/Build/Products/Debug-iphonesimulator/JaguarsHub.app"
+test -d "$APP"
+
+if [ "${SCREENSHOTS:-1}" = "1" ]; then
+  mkdir -p screenshots
+  UDID=$(xcrun simctl list devices available -j | python3 -c '
+import json,sys
+d=json.load(sys.stdin)["devices"]
+c=[x for r,l in d.items() if "iOS" in r for x in l if "iPad Pro 13-inch" in x["name"]]
+print(c[-1]["udid"] if c else "")')
+  if [ -z "$UDID" ]; then echo "No 13-inch iPad simulator; skipping screenshots"; exit 0; fi
+  xcrun simctl boot "$UDID" || true
+  xcrun simctl bootstatus "$UDID" -b
+  xcrun simctl status_bar "$UDID" override --time "9:41" --batteryState charged --batteryLevel 100 --wifiBars 3 || true
+  xcrun simctl install "$UDID" "$APP"
+  for t in 1 2 3 0; do
+    xcrun simctl terminate "$UDID" com.jaguarshq.teamhub.ipad 2>/dev/null || true
+    xcrun simctl launch "$UDID" com.jaguarshq.teamhub.ipad -JAEStartTab "$t"
+    sleep $([ "$t" = 0 ] && echo 25 || echo 6)
+    xcrun simctl io "$UDID" screenshot "screenshots/ipad13-tab$t.png"
+  done
+  ls -la screenshots
+fi
