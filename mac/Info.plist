@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleName</key>
+	<string>Jaguars Academy Elite Inc.</string>
+	<key>CFBundleDisplayName</key>
+	<string>Jaguars Academy Elite Inc.</string>
+	<key>CFBundleIdentifier</key>
+	<string>com.jaguarshq.teamhub</string>
+	<key>CFBundleExecutable</key>
+	<string>JaguarsHub</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0.0</string>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>12.0</string>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.sports</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSPrincipalClass</key>
+	<string>NSApplication</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Lets you take a photo for your player profile or a report card upload.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Used only if you record a video in the team app.</string>
+	<key>NSHumanReadableCopyright</key>
+	<string>© 2026-2027 Jaguars Academy Elite Inc. All rights reserved.</string>
+</dict>
+</plist>
