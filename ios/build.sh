@@ -27,8 +27,10 @@ print(c[-1]["udid"] if c else "")')
   for t in 1 2 3 0; do
     xcrun simctl terminate "$UDID" com.jaguarshq.teamhub.ipad 2>/dev/null || true
     xcrun simctl launch "$UDID" com.jaguarshq.teamhub.ipad -JAEStartTab "$t"
-    sleep $([ "$t" = 0 ] && echo 25 || echo 6)
+    sleep $([ "$t" = 0 ] && echo 30 || echo 18)
+    xcrun simctl spawn "$UDID" launchctl list | grep -i teamhub || echo "WARNING: app not running for tab $t"
     xcrun simctl io "$UDID" screenshot "screenshots/ipad13-tab$t.png"
   done
   ls -la screenshots
+  find ~/Library/Logs/DiagnosticReports -name "JaguarsHub*" -mmin -30 -exec head -60 {} \; 2>/dev/null || true
 fi
