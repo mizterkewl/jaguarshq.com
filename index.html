@@ -1213,7 +1213,6 @@ body.editing .sec,body.editing #v-programs,body.editing .shotad{outline:1px dash
    <div class="pdetail" id="pdetail" hidden role="dialog" aria-label="Program details"></div>
   </article>
 
-  <article class="view" id="v-train"><div id="hub-train"></div></article>
   <article class="view" id="v-advisory"><div id="hub-advisory"></div></article>
   <article class="view" id="v-travel"><div id="pp-travel"></div></article>
   <article class="view" id="v-strength"><div id="pp-strength"></div></article>
@@ -1340,12 +1339,13 @@ const I={
 };
 const V=[['home','Home','#ff2e93'],['programs','Programs','#ff2e93'],['gallery','Gallery','#b06bff'],['shot-lab','Shot Lab','#ff7a1a'],['locations','Locations','#3dff6e'],['donate','Donate','#ffb320'],['sponsors','Sponsors & Perks','#ffb320'],['store','Store','#ff2e93'],['join','Join','#ff2e93'],['contact','Contact','#1fb6ff']];
 const ico=(k,c)=>`<svg viewBox="0 0 24 24" style="color:${c}" aria-hidden="true">${I[k]}</svg>`;
-const GROUPS={programs:[['programs','All Programs'],['travel','Travel Basketball'],['train','Train & Fuel'],['strength','Strength & Conditioning',1],['nutrition','Nutrition',1],['advisory','School Advisory'],['academics','Academics & Mentoring',1],['recruiting','Recruiting Exposure',1],['trips','College Visits & Trips',1]]};
+const GROUPS={programs:[['programs','All Programs'],['travel','Travel Basketball'],['strength','Strength & Conditioning'],['nutrition','Nutrition'],['advisory','School Advisory'],['academics','Academics & Mentoring',1],['recruiting','Recruiting Exposure',1],['trips','College Visits & Trips',1]]};
 const HUBKIDS={train:[['strength','Strength & Conditioning'],['nutrition','Nutrition']],advisory:[['academics','Academics & Mentoring'],['recruiting','Recruiting Exposure'],['trips','College Visits & Trips']]};
 I.programs=I.travel;I.donate=I.support;I.sponsors='<path d="M12 2l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 16.9 6.1 20l1.2-6.5L2.5 8.9 9.1 8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>';
 I.train=I.strength;I.advisory=I.academics;
 const ROUTE={};V.forEach(([k,n])=>ROUTE[k]={view:k,top:k,title:n});ROUTE.programs={view:'programs',top:'programs',title:'Programs'};ROUTE.support=ROUTE.donate;
 Object.keys(GROUPS).forEach(g=>{ROUTE[g].sub=GROUPS[g][0][1];GROUPS[g].slice(1).forEach(([k,n])=>ROUTE[k]={view:k,top:g,title:ROUTE[g].title+' · '+n,sub:n})});
+ROUTE.train=ROUTE.strength;
 $('navlist').innerHTML=V.map(([k,n,c])=>GROUPS[k]?`<div class="ngroup" data-grp="${k}"><div class="nrow"><button class="nav" data-go="${k}">${ico(k,c)}${n}</button><button class="nchev" data-tog="${k}" aria-label="Show ${n} sections" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="nsub">${GROUPS[k].map(([r,l,kid])=>`<button class="nav sub${kid?' kid':''}" data-go="${r}">${l}</button>`).join('')}</div></div>`:`<button class="nav" data-go="${k}">${ico(k,c)}${n}</button>`).join('');
 const VD=V;
 $('dock').innerHTML=VD.map(([k,n,c])=>`<button data-go="${k}" style="--k:${c}" aria-label="${n}">${ico(k,'#fff')}<span>${n}</span></button>`).join('');
@@ -1504,12 +1504,12 @@ function renderProgTrips(){const el=$('ptrips');if(!el)return;
 function renderPrograms(){
 if(!C.programs.some(p=>p.page==='trips')){const t=DEF.programs.find(p=>p.page==='trips');if(t)C.programs.push(clone(t))}
  const PIL=[{go:'travel',k:'#ff2e93',kick:'PROGRAM 1',title:'Travel Basketball',ph:'travel',text:'Our 16U AAU travel team plays in tournaments and college showcases around the region. Players learn to compete every possession, play their role, and carry themselves like a team on the road and off the court.',tags:['16U AAU travel team','Year-round practices','Tournaments and showcases','Game film and scouting'],br:[['travel','Travel Basketball']]},
-  {go:'train',k:'#3dff6e',kick:'PROGRAM 2',title:'Train & Fuel',ph:'strength',text:'Every player gets a plan built for his body and his goals. Push, pull and legs days build strength, speed days build quickness, and simple, affordable nutrition gives him the energy to play on game day.',tags:['Personal push, pull and legs plans','Speed and conditioning','Daily calorie and protein targets','Game day fuel plan'],br:[['strength','Strength & Conditioning'],['nutrition','Nutrition']]},
+  {go:'',k:'#3dff6e',kick:'PROGRAM 2',title:'Train & Fuel',ph:'strength',text:'Every player gets a plan built for his body and his goals. Push, pull and legs days build strength, speed days build quickness, and simple, affordable nutrition gives him the energy to play on game day.',tags:['Personal push, pull and legs plans','Speed and conditioning','Daily calorie and protein targets','Game day fuel plan'],br:[['strength','Strength & Conditioning'],['nutrition','Nutrition']]},
   {go:'advisory',k:'#b06bff',kick:'PROGRAM 3',title:'School Advisory',ph:'academics',text:'Basketball opens doors, but grades keep them open. Coaches check report cards, help families through high school admissions, walk them through NCAA, NAIA and JUCO eligibility, and take players to campuses and showcases.',tags:['Tutoring and mentorship','Recruiting and highlight materials','SAT, PSAT and ACT planning','College campus visits'],br:[['academics','Academics & Mentoring'],['recruiting','Recruiting Exposure'],['trips','College Visits & Trips']]}];
  $('pgrid').innerHTML=PIL.map(p=>{const pr=progOf(p.ph)||{},im=((pr.photos||[]).map(src).filter(Boolean))[0];
   return `<article class="pil" style="--k:${p.k}"><div class="pimg">${im?`<img src="${esc(im)}" alt="" loading="lazy">`:''}</div><div class="pbody"><span class="pk">${p.kick}</span><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p><ul>${p.tags.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
-  <div class="btns" style="margin:0"><button class="btn hot sm" data-go="${p.go}">Open ${esc(p.title)}</button></div>
-  ${p.br.length>1?`<div class="brl">BRANCHES</div><div class="brs">${p.br.map(([k,l])=>`<button class="btn sm" data-go="${k}">${esc(l)} →</button>`).join('')}</div>`:''}</div></article>`}).join('');
+  ${p.go?`<div class="btns" style="margin:0"><button class="btn hot sm" data-go="${p.go}">Open ${esc(p.title)}</button></div>`:''}
+  ${p.br.length>1?`<div class="brl">${p.go?'BRANCHES':'EXPLORE'}</div><div class="brs">${p.br.map(([k,l])=>`<button class="btn sm" data-go="${k}">${esc(l)} →</button>`).join('')}</div>`:''}</div></article>`}).join('');
 }
 function openProgram(i,ev){const p=C.programs[i];if(!p)return;pOpen=i;const k=okColor(p.k),d=$('pdetail');
  const r=$('v-programs').getBoundingClientRect(),x=ev?ev.clientX-r.left:r.width/2,y=ev?ev.clientY-r.top:200;
@@ -1650,7 +1650,7 @@ function saHero(){const ph=[];const L=['academics','recruiting','trips'].map(k=>
  <div class="btns"><button class="btn hot" data-go="academics">Academics &amp; mentoring</button><button class="btn" data-go="recruiting">Get recruited</button></div></div>
  ${ph.length>1?`<div class="ppdots">${ph.map((_,i)=>`<button data-ppdot="${i}" class="${i===0?'on':''}" aria-label="Photo ${i+1}"></button>`).join('')}</div>`:''}</section>
  <div class="ppstats" style="--k:#b06bff">${SAQ.stats.map(([v,l],i)=>`<div style="--c:${['#3dff6e','#ffb320','#1fb6ff','#ff2e93'][i]}"><b>${v}</b><span>${l}</span></div>`).join('')}</div>`}
-function renderHubs(){for(const g of ['train','advisory']){const el=$('hub-'+g);if(!el)continue;const [kick,h3,p]=HUBTX[g];
+function renderHubs(){for(const g of ['advisory']){const el=$('hub-'+g);if(!el)continue;const [kick,h3,p]=HUBTX[g];
  if(g==='advisory'){const ic=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;el.innerHTML=saHero()+saQuick(ic('academics'),ic('recruiting'))+`<section class="tfsec"><span class="tfkick" style="--k:#b06bff">GO DEEPER</span><h2 class="tfh">Pick your next step</h2><div class="hubg">${hubCards(g)}</div></section>`;continue}
  if(g==='train'){const ic=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;el.innerHTML=tfHero()+tfQuick(ic('strength'),ic('nutrition'))+`<section class="tfsec"><span class="tfkick">GO DEEPER</span><h2 class="tfh">Pick your next step</h2><div class="hubg">${hubCards(g)}</div></section>`;continue}
  el.innerHTML=`<section class="sec"><span class="kick" style="--k:${V.find(v=>v[0]===g)[2]}">${kick}</span><div class="rhead"><h2 class="pph">${esc(h3)}</h2></div><p class="sub">${esc(p)}</p>
@@ -2231,7 +2231,7 @@ function hallControls(){const cv=$('hallcv'),box=$('hall');let drag=null;
 addEventListener('hashchange',()=>{if(location.hash==='#gallery'&&HALL.on)setTimeout(hallStart,60)});
 /* ---------- iPhone tab bar + more sheet ---------- */
 const TABS=[['home','Home'],['programs','Programs'],['gallery','Gallery'],['join','Join']];
-const MORE=[['home','Home','#ff2e93'],['programs','All Programs','#ff2e93'],['travel','Travel Basketball','#ff2e93'],['train','Train & Fuel','#3dff6e'],['strength','Strength & Conditioning','#3dff6e'],['nutrition','Nutrition','#3dff6e'],['advisory','School Advisory','#b06bff'],['academics','Academics & Mentoring','#ffb320'],['recruiting','Recruiting Exposure','#b06bff'],['trips','College Visits & Trips','#4ff3ff'],['gallery','Gallery','#b06bff'],['shot-lab','Shot Lab','#ff7a1a'],['locations','Locations','#3dff6e'],['donate','Donate','#ffb320'],['sponsors','Sponsors & Perks','#ffb320'],['store','Store','#ff2e93'],['join','Join','#ff2e93'],['contact','Contact','#1fb6ff']];
+const MORE=[['home','Home','#ff2e93'],['programs','All Programs','#ff2e93'],['travel','Travel Basketball','#ff2e93'],['strength','Strength & Conditioning','#3dff6e'],['nutrition','Nutrition','#3dff6e'],['advisory','School Advisory','#b06bff'],['academics','Academics & Mentoring','#ffb320'],['recruiting','Recruiting Exposure','#b06bff'],['trips','College Visits & Trips','#4ff3ff'],['gallery','Gallery','#b06bff'],['shot-lab','Shot Lab','#ff7a1a'],['locations','Locations','#3dff6e'],['donate','Donate','#ffb320'],['sponsors','Sponsors & Perks','#ffb320'],['store','Store','#ff2e93'],['join','Join','#ff2e93'],['contact','Contact','#1fb6ff']];
 function icoFor(k){const b=document.querySelector(`.side .nav[data-go="${k}"] svg`)||document.querySelector(`.dock [data-go="${k}"] svg`);const m=(typeof I!=='undefined'&&I[k])||PICONS[k];return b?b.outerHTML:(m?`<svg viewBox="0 0 24 24" aria-hidden="true">${m}</svg>`:'')}
 function buildTabs(){
  $('tabbar').innerHTML=TABS.map(([k,l])=>`<button data-go="${k}" data-tab="${k}"><span class="ti">${icoFor(k)}</span><b>${l}</b></button>`).join('')+`<button id="tabmore" aria-haspopup="dialog" aria-expanded="false"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/></g></svg></span><b>More</b></button>`;
