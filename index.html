@@ -1229,7 +1229,6 @@ body.editing .sec,body.editing #v-programs,body.editing .shotad{outline:1px dash
    <section class="sec" id="wins"><h2>Accomplishments <button class="edbtn" data-edit="wins">Edit</button></h2><p class="sub">What Jaguars have done on the court and in the classroom.</p><div class="acc" id="acc"></div></section>
    <section class="sec" id="galhome"><div class="rhead"><div><h2>Gallery</h2><p class="sub" style="margin:0">Life as a Jaguar, in pictures. Tap a photo to open it.</p></div><button class="btn hot sm" data-go="gallery">Open the gallery</button></div><div class="gmarq"><div class="gtrack" id="gtrack"></div></div></section>
    <section class="sec soon"><h2>Our programs</h2><p class="sub">Four ways Jaguars grow: on the court, in the weight room, in the classroom and on the road to college.</p><div class="ppmore hp" id="upnext"></div></section>
-   <section class="sec grev" id="greviews" aria-labelledby="grh"><h2 id="grh">What families say</h2><div id="grbody"></div></section>
    <div class="ticker" aria-hidden="true"><div id="tick"></div></div><button class="edbtn" data-edit="site" style="margin-top:10px">Edit home page text and ticker</button>
   </article>
 
@@ -2740,24 +2739,6 @@ ${mounds.map(([x0,x1,pk])=>`<ellipse cx="${((x0+x1)/2).toFixed(1)}" cy="${(pk+6)
  const draw=()=>{cx.clearRect(0,0,w,h);cx.fillStyle='rgba(255,255,255,.85)';for(const f of fl){cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.283);cx.fill()}};
  const step=()=>{if(!document.body.classList.contains('jhol-off')&&!document.hidden){for(const f of fl){f.d+=.01;f.y+=f.s;f.x+=Math.sin(f.d)*.4;if(f.y>h+4){f.y=-4;f.x=Math.random()*w}}draw()}requestAnimationFrame(step)};
  if(still)draw();else requestAnimationFrame(step);
-})();
-
-/* Google reviews. Paste the real Place ID once the Google Business Profile exists, and add only real reviews copied from Google. */
-(function(){
- const GR={placeId:'',rating:0,count:0,reviews:[{name:'Yelp reviewer',stars:0,text:'This is by far the best camps I\'ve ever encountered.',when:'',src:'Yelp',url:'https://www.yelp.com/biz/jaguars-academy-elite-new-york-3'}]/* {name,stars,text,when,src,url} */};
- const el=document.getElementById('grbody');if(!el)return;
- const q=encodeURIComponent('Jaguars Academy Elite Inc Bronx NY');
- const write=GR.placeId?'https://search.google.com/local/writereview?placeid='+encodeURIComponent(GR.placeId):'https://www.google.com/search?q='+q+'+reviews';
- const read=GR.placeId?'https://search.google.com/local/reviews?placeid='+encodeURIComponent(GR.placeId):write;
- const esc2=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- let h='';
- if(GR.reviews.length){
-  h+='<div class="gl">'+GR.reviews.map(r=>`<figure class="gc" style="margin:0">${r.stars?`<span class="st" role="img" aria-label="${r.stars} out of 5 stars">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</span>`:''}<p>“${esc2(r.text)}”</p><small>${esc2(r.name)}${r.when?' · '+esc2(r.when):''} · <a href="${esc2(r.url||'#')}" target="_blank" rel="noopener">${esc2(r.src||'Google')}</a></small></figure>`).join('')+'</div>';
- }else{
-  h+='<div class="gn">Families, players and partners can share their experience with the Jaguars on Google. Your review helps other families find a safe, structured program in the Bronx.</div>';
- }
- h+=`<div class="btns" style="margin-top:14px"><a class="btn hot" href="${write}" target="_blank" rel="noopener">Write a Google review</a><a class="btn" href="https://www.yelp.com/biz/jaguars-academy-elite-new-york-3" target="_blank" rel="noopener">Read more on Yelp</a></div>`;
- el.innerHTML=h;
 })();
 </script>
 <!-- ===== HOLIDAY-DECOR END ===== -->
