@@ -910,7 +910,7 @@ body.editing .sec,body.editing #v-programs,body.editing .shotad{outline:1px dash
 .trust{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:12px 14px;border:1px solid color-mix(in srgb,var(--green) 45%,transparent);border-radius:16px;background:color-mix(in srgb,var(--green) 8%,#0b0d14);font-size:13px;color:var(--mute)}
 .trust svg{width:22px;height:22px;flex:none;color:var(--green);filter:drop-shadow(0 0 5px var(--green))}
 .trust b{color:#fff}.trust a{color:var(--cyan);text-decoration:underline;text-underline-offset:3px}.trust a:hover,.trust a:focus-visible{color:#fff;outline:none}
-.trust .tl{display:flex;flex-wrap:wrap;gap:4px 14px}
+.trust .tb{display:inline-flex;gap:5px;align-items:center;padding:7px 14px;border-radius:12px;border:1px solid color-mix(in srgb,var(--cyan) 55%,transparent);background:#0b0d14;color:#fff;font-weight:700;text-decoration:none;transition:transform .2s,box-shadow .2s}.trust .tb i{font-style:normal;color:var(--cyan)}.trust .tb:hover,.trust .tb:focus-visible{transform:translateY(-2px);box-shadow:0 0 14px #4ff3ff66}.trust .tl{display:flex;align-items:center;flex-wrap:wrap;gap:4px 14px}
 .grev .gh{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:6px 0 14px}.grev .gs{font-family:Bungee,sans-serif;font-size:1.6rem;color:var(--gold)}
 .grev .gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
 .grev .gc{padding:18px;border-radius:22px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
@@ -1229,7 +1229,7 @@ body.editing .sec,body.editing #v-programs,body.editing .shotad{outline:1px dash
    <section class="sec" id="wins"><h2>Accomplishments <button class="edbtn" data-edit="wins">Edit</button></h2><p class="sub">What Jaguars have done on the court and in the classroom.</p><div class="acc" id="acc"></div></section>
    <section class="sec" id="galhome"><div class="rhead"><div><h2>Gallery</h2><p class="sub" style="margin:0">Life as a Jaguar, in pictures. Tap a photo to open it.</p></div><button class="btn hot sm" data-go="gallery">Open the gallery</button></div><div class="gmarq"><div class="gtrack" id="gtrack"></div></div></section>
    <section class="sec soon"><h2>Our programs</h2><p class="sub">Four ways Jaguars grow: on the court, in the weight room, in the classroom and on the road to college.</p><div class="ppmore hp" id="upnext"></div></section>
-   <section class="sec grev" id="greviews" aria-labelledby="grh"><h2 id="grh">Reviews from Google</h2><div id="grbody"></div></section>
+   <section class="sec grev" id="greviews" aria-labelledby="grh"><h2 id="grh">What families say</h2><div id="grbody"></div></section>
    <div class="ticker" aria-hidden="true"><div id="tick"></div></div><button class="edbtn" data-edit="site" style="margin-top:10px">Edit home page text and ticker</button>
   </article>
 
@@ -1593,7 +1593,7 @@ function renderSocial(){const L=socList();
  const ic=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${SOCI[k]}</svg>`;
  const ext=x=>x.k==='email'?'':' target="_blank" rel="noopener"';
  if($('csoc'))$('csoc').innerHTML=L.map(x=>`<a class="soc" href="${esc(x.href)}"${ext(x)} style="--k:${SOCK[x.k][1]}"><span class="si">${ic(x.k)}</span><span class="st"><b>${SOCK[x.k][0]}</b><em>${esc(x.sub)}</em></span><span class="sa" aria-hidden="true">↗</span></a>`).join('');
- if($('sfoot'))$('sfoot').innerHTML=`<div class="sfl"><b>Jaguars Academy Elite Inc.</b><span>Co-op City, Bronx, NY · 501(c)(3) nonprofit · Since 2012</span></div><nav class="sfs" aria-label="Social media">${L.map(x=>`<a href="${esc(x.href)}"${ext(x)} style="--k:${SOCK[x.k][1]}" aria-label="${SOCK[x.k][0]}${x.k==='instagram'||x.k==='threads'?' '+esc(C.social.ighandle||''):''}" title="${SOCK[x.k][0]}">${ic(x.k)}</a>`).join('')}</nav><div class="trust" role="note" aria-label="Nonprofit listings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5L15.5 9.5"/></svg><span><b>Registered 501(c)(3) nonprofit</b> · EIN 86-1183866 · IRS ruling year 2021</span><span class="tl">Find us on <a href="https://www.guidestar.org/profile/86-1183866" target="_blank" rel="noopener">Candid / GuideStar</a><a href="https://www.charitynavigator.org/ein/861183866" target="_blank" rel="noopener">Charity Navigator</a></span></div><div class="sfc">© 2026-2027 Jaguars Academy Elite Inc. All rights reserved. Site design, text, photos and videos may not be copied or reused without written permission.</div>`}
+ if($('sfoot'))$('sfoot').innerHTML=`<div class="sfl"><b>Jaguars Academy Elite Inc.</b><span>Co-op City, Bronx, NY · 501(c)(3) nonprofit · Since 2012</span></div><nav class="sfs" aria-label="Social media">${L.map(x=>`<a href="${esc(x.href)}"${ext(x)} style="--k:${SOCK[x.k][1]}" aria-label="${SOCK[x.k][0]}${x.k==='instagram'||x.k==='threads'?' '+esc(C.social.ighandle||''):''}" title="${SOCK[x.k][0]}">${ic(x.k)}</a>`).join('')}</nav><div class="trust" role="note" aria-label="Nonprofit listings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5L15.5 9.5"/></svg><span><b>Registered 501(c)(3) nonprofit</b> · EIN 86-1183866 · IRS ruling year 2021</span><span class="tl">Find us on <a class="tb" href="https://www.guidestar.org/profile/86-1183866" target="_blank" rel="noopener" aria-label="View our Candid GuideStar profile">Candid <i>GuideStar</i></a><a class="tb" href="https://www.charitynavigator.org/ein/861183866" target="_blank" rel="noopener" aria-label="View our Charity Navigator profile">Charity <i>Navigator</i></a></span></div><div class="sfc">© 2026-2027 Jaguars Academy Elite Inc. All rights reserved. Site design, text, photos and videos may not be copied or reused without written permission.</div>`}
 
 /* ---------- locations ---------- */
 const LIMG={truman:'03a553dd74cb3570550b58a807aec317',coop:'f79d9a4e6717d904559132db371b2dc6'};
@@ -2744,7 +2744,7 @@ ${mounds.map(([x0,x1,pk])=>`<ellipse cx="${((x0+x1)/2).toFixed(1)}" cy="${(pk+6)
 
 /* Google reviews. Paste the real Place ID once the Google Business Profile exists, and add only real reviews copied from Google. */
 (function(){
- const GR={placeId:'',rating:0,count:0,reviews:[]/* {name,stars,text,when} */};
+ const GR={placeId:'',rating:0,count:0,reviews:[{name:'Yelp reviewer',stars:0,text:'This is by far the best camps I\'ve ever encountered.',when:'',src:'Yelp',url:'https://www.yelp.com/biz/jaguars-academy-elite-new-york-3'}]/* {name,stars,text,when,src,url} */};
  const el=document.getElementById('grbody');if(!el)return;
  const q=encodeURIComponent('Jaguars Academy Elite Inc Bronx NY');
  const write=GR.placeId?'https://search.google.com/local/writereview?placeid='+encodeURIComponent(GR.placeId):'https://www.google.com/search?q='+q+'+reviews';
@@ -2752,12 +2752,11 @@ ${mounds.map(([x0,x1,pk])=>`<ellipse cx="${((x0+x1)/2).toFixed(1)}" cy="${(pk+6)
  const esc2=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  let h='';
  if(GR.reviews.length){
-  h+=`<div class="gh"><span class="gs">${GR.rating.toFixed(1)}</span><span class="st" aria-hidden="true">★★★★★</span><span>${GR.count||GR.reviews.length} Google reviews</span></div><div class="gl">`+
-   GR.reviews.map(r=>`<figure class="gc" style="margin:0"><span class="st" role="img" aria-label="${r.stars} out of 5 stars">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</span><p>${esc2(r.text)}</p><small>${esc2(r.name)}${r.when?' · '+esc2(r.when):''} · Google</small></figure>`).join('')+'</div>';
+  h+='<div class="gl">'+GR.reviews.map(r=>`<figure class="gc" style="margin:0">${r.stars?`<span class="st" role="img" aria-label="${r.stars} out of 5 stars">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</span>`:''}<p>“${esc2(r.text)}”</p><small>${esc2(r.name)}${r.when?' · '+esc2(r.when):''} · <a href="${esc2(r.url||'#')}" target="_blank" rel="noopener">${esc2(r.src||'Google')}</a></small></figure>`).join('')+'</div>';
  }else{
-  h+='<div class="gn">Families, players and partners can now share their experience with the Jaguars on Google. Your review helps other families find a safe, structured program in the Bronx.</div>';
+  h+='<div class="gn">Families, players and partners can share their experience with the Jaguars on Google. Your review helps other families find a safe, structured program in the Bronx.</div>';
  }
- h+=`<div class="btns" style="margin-top:14px"><a class="btn hot" href="${write}" target="_blank" rel="noopener">Write a Google review</a>${GR.reviews.length?`<a class="btn" href="${read}" target="_blank" rel="noopener">Read all reviews on Google</a>`:''}</div>`;
+ h+=`<div class="btns" style="margin-top:14px"><a class="btn hot" href="${write}" target="_blank" rel="noopener">Write a Google review</a><a class="btn" href="https://www.yelp.com/biz/jaguars-academy-elite-new-york-3" target="_blank" rel="noopener">Read more on Yelp</a></div>`;
  el.innerHTML=h;
 })();
 </script>
