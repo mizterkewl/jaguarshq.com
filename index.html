@@ -130,8 +130,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .wall svg{position:absolute;inset:0;width:100%;height:100%;opacity:.5}
 .menubar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:18px;height:34px;padding:0 16px;background:#06070bd0;backdrop-filter:blur(18px);border-bottom:1px solid var(--line);font-size:14px}
 .menubar b{font-family:Bungee;color:var(--pink);text-shadow:0 0 8px var(--pink)}.menubar .sp{flex:1}.menubar span{color:var(--mute)}
-.stage{display:grid;place-items:center;padding:14px max(1.2vw,10px) 104px}
-.window{width:min(1840px,100%);height:calc(100vh - 140px);min-height:620px;display:grid;grid-template-columns:232px minmax(0,1fr);border-radius:var(--r);background:var(--win);backdrop-filter:blur(26px) saturate(1.4);border:1px solid #ffffff26;box-shadow:0 0 0 1px #000,0 40px 90px #000c,0 0 60px #ff2e9330,0 0 120px #1fb6ff22;overflow:hidden;animation:pop .7s cubic-bezier(.2,.9,.3,1.2) both}
+.stage{display:grid;place-items:center;padding:14px max(1.2vw,10px) 24px}
+.window{width:min(1840px,100%);height:calc(100vh - 76px);min-height:620px;display:grid;grid-template-columns:232px minmax(0,1fr);border-radius:var(--r);background:var(--win);backdrop-filter:blur(26px) saturate(1.4);border:1px solid #ffffff26;box-shadow:0 0 0 1px #000,0 40px 90px #000c,0 0 60px #ff2e9330,0 0 120px #1fb6ff22;overflow:hidden;animation:pop .7s cubic-bezier(.2,.9,.3,1.2) both}
 @keyframes pop{from{transform:scale(.95) translateY(20px);opacity:0}}
 .side{background:var(--side);border-right:1px solid var(--line);padding:22px 14px;display:flex;flex-direction:column;gap:3px;overflow:auto}
 .lights{display:flex;gap:8px;padding:4px 10px 16px}.lights i{width:13px;height:13px;border-radius:50%;background:#ff5f57}.lights i:nth-child(2){background:#febc2e}.lights i:nth-child(3){background:#28c840}
