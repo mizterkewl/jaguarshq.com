@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1">
+<!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
 <meta name="description" content="Jaguars Academy Elite Inc. is a 501(c)(3) youth travel basketball program in Co-op City, Bronx, NY, founded in 2012. Travel basketball, strength and conditioning, academics, mentoring and college recruiting exposure for athletes ages 13 to 19.">
 <link rel="canonical" href="https://jaguarshq.com/">
 <meta name="robots" content="index,follow">
@@ -1340,11 +1340,11 @@ body.editing .sec,body.editing #v-programs,body.editing .shotad{outline:1px dash
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;const BOT=/bot|crawl|spider|slurp|lighthouse|inspection/i.test(navigator.userAgent);
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const dObj=s=>new Date(s+'T12:00:00');
 const md=s=>dObj(s).toLocaleDateString('en-US',{month:'short',day:'numeric'});
-const ext=(u,t,cls='btn sm')=>`<a class="${cls}" href="${u}" target="_blank" rel="noopener">${t} ↗</a>`;
+const ext=(u,t,cls='btn sm')=>`<a class="${cls}" href="${u}" target="_blank" rel="noopener${/^https:\/\/claude\.ai\//.test(u)?' nofollow':''}">${t} ↗</a>`;
 
 const I={
  jaguars:'<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="8" r="3.5"/><circle cx="16.5" cy="9" r="3"/><path d="M2 20c0-3.6 2.7-6 6-6s6 2.4 6 6M14 14.4c.8-.3 1.6-.4 2.5-.4 3 0 5.5 2.2 5.5 5.5"/></g>',
@@ -1775,7 +1775,7 @@ setInterval(tickClock,1000);tickClock();
 $('logo').onclick=()=>{const l=$('logo');l.classList.remove('roar');void l.offsetWidth;l.classList.add('roar')};
 let counted=false;
 function countUp(){document.querySelectorAll('[data-count]').forEach(el=>{const end=+el.dataset.count,from=+(el.dataset.from||0),suf=el.dataset.suffix||'',t0=performance.now();
- const st=t=>{const p=RM?1:Math.min(1,(t-t0)/1400);el.textContent=Math.round(from+(end-from)*(1-(1-p)**3))+suf;if(p<1)requestAnimationFrame(st)};requestAnimationFrame(st)})}
+ const st=t=>{const p=(RM||BOT)?1:Math.min(1,(t-t0)/1400);el.textContent=Math.round(from+(end-from)*(1-(1-p)**3))+suf;if(p<1)requestAnimationFrame(st)};requestAnimationFrame(st)})}
 
 /* ---------- shot lab ---------- */
 const cs=$('cs'),RIM={x:250,y:52},R3=197.5;
