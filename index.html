@@ -1407,6 +1407,7 @@ const C={
   {img:'',big:'14',title:'Years in Co-op City',text:'Founded 2012. 14th anniversary celebrated at Orchard Beach.',k:'#ffb320'}],
  news:[
   ['2026-12-13','Post-Grad','#ffb320','One Last Summer Together as Jaguars','The new Jaguars Post-Grad team gives our alumni ages 18–20 in a post-grad or gap year one last chance to suit up together in front of college coaches. Starting in June 2027, we plan to compete at college elite camps across the Northeast. Coaches will get to see how our players defend, share the ball and make each other better. Interested in a roster spot? Let us know now.','','',true],
+  ['2026-12-14','Big game','#ffb320','Manuel Akomea leads CSEE past FASNY','Manuel Akomea led the CSEE Owls with 12 points in a 52–36 home win over FASNY to open league play.','','',false,['media/news-csee-fasny-game.jpg','media/news-csee-fasny-gameday.jpg'],'CSEE Owls vs. FASNY, December 14'],
   ['2026-12-15','Sponsor','#ff2e93','Two new Jaguars sponsored athletes','Mickael Akomea and Nathanael Asefa are our newest sponsored athletes. Each picked up a new pair of Jordans just in time for Christmas.','','',false,['media/news-sponsor-akomea.jpg','media/news-sponsor-asefa.jpg'],'Mickael Akomea and Nathanael Asefa, Jaguars sponsored athletes'],
   ['2026-12-06','Partner','#1fb6ff','Five years of Jaguars and GoodSports','For more than five years, our partnership with GoodSports has helped New York City student athletes and their families with the cost of sneakers and gear. The job is far from over.','','',false,['media/news-goodsports.jpg'],'Jaguars and GoodSports partnership'],
   ['2026-12-01','Sponsor','#ff2e93','Mark Quartson, sponsored athlete','Another day, another shoe giveaway to a long-time Jaguar. Mark Quartson picked up a new pair of New Balance as a Jaguars sponsored athlete.','','',false,['media/news-quartson.jpg'],'Mark Quartson with New Balance sneakers'],
@@ -1465,7 +1466,7 @@ document.addEventListener('play',e=>{if(e.target.tagName==='VIDEO')document.quer
 
 /* ---------- news bulletin ---------- */
 let nI=0,nPaused=false,nT0=performance.now();const NDUR=6000;
-const NMAX=10;
+const NMAX=12;
 const newsSort=L=>L.map((x,i)=>[x,i]).sort((a,b)=>String(b[0].date||'').localeCompare(String(a[0].date||''))||((+b[0].ts||0)-(+a[0].ts||0))||(a[1]-b[1])).map(p=>p[0]);
 const NEWS=()=>newsSort(C.news).slice(0,NMAX);
 function renderNews(){const N=NEWS();if(nI>=N.length)nI=0;
@@ -1483,6 +1484,7 @@ const nSlug=n=>String((n.date||'')+'-'+(n.title||'')).toLowerCase().replace(/[^a
 const nPics=n=>(n.img&&n.img.length)?n.img:n.postGrad?['jaguars-post-grad.webp']:(n.pid&&pById(n.pid)&&pById(n.pid).photo)?[src(pById(n.pid).photo)]:[];
 /* Longer write-ups for the full story page, keyed by headline. */
 const NEWSX={
+ 'Manuel Akomea leads CSEE past FASNY':{more:['Jaguar Manuel Akomea led the CSEE Owls in scoring with 12 points as they beat FASNY 52–36 at home on December 14 to open league play. He added 3 assists, a steal and a block.','The win improves the Owls to 5–1 on the season. Next up for CSEE: Stevenson on December 17.','Photos: CSEE Owls Athletics (@csee_owls_athletics).'],link:'https://www.instagram.com/p/Dg8mkgfKkuy/'},
  'Two new Jaguars sponsored athletes':{more:['Mickael Akomea and Nathanael Asefa are the newest Jaguars sponsored athletes. Each picked up a new pair of Jordans, just in time for Christmas.','Our sponsored athlete program, run with our partner GoodSports, takes the cost of sneakers and gear off players and their families so they can focus on school and basketball.'],link:'https://www.instagram.com/p/Dg_aFfQoqdk/'},
  'Five years of Jaguars and GoodSports':{more:['For more than five years, the Jaguars and GoodSports have worked together to create opportunities for young people across New York City.','The partnership helps young athletes and their families with the pressure of buying new sneakers and gear to play the sport they love. The job is far from over, and we will keep working with and helping the student athletes of the future.'],link:'https://www.instagram.com/p/DgnoXhAIbAC/',go:'sponsors'},
  'Mark Quartson, sponsored athlete':{more:['Another day, another shoe giveaway to a long-time Jaguar.','Mark Quartson is a Jaguars sponsored athlete and picked up a new pair of New Balance through the program.'],link:'https://www.instagram.com/p/DgbgIDnIyiw/'},
