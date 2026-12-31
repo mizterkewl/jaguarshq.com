@@ -1018,10 +1018,10 @@ body.editing .sec,body.editing #v-programs,body.editing .shotad{outline:1px dash
 .dstage.drag{cursor:grabbing}
 .dglow{position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(26px) brightness(.34) saturate(1.3)}
 .dstage:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 108%,color-mix(in srgb,var(--k) 40%,transparent),transparent 58%)}
-.dcard{position:absolute;left:50%;top:50%;z-index:1;width:max-content;max-width:min(72%,700px);padding:0;border:2px solid color-mix(in srgb,var(--c) 55%,transparent);border-radius:18px;overflow:hidden;background:#0b0d14;cursor:inherit;transform:translate(-50%,-50%);transition:transform .55s cubic-bezier(.2,.8,.25,1),opacity .4s,filter .4s,box-shadow .4s}
-.drag .dcard{transition:none}
-.dcard img{display:block;max-width:100%;max-height:420px;width:auto;height:auto;pointer-events:none}
-.dcard.on{border-color:var(--c);box-shadow:0 0 34px color-mix(in srgb,var(--c) 55%,transparent)}
+.deck .dcard{position:absolute;left:50%;top:50%;z-index:1;width:max-content;max-width:min(72%,700px);padding:0;border:2px solid color-mix(in srgb,var(--c) 55%,transparent);border-radius:18px;overflow:hidden;background:#0b0d14;cursor:inherit;transform:translate(-50%,-50%);transition:transform .55s cubic-bezier(.2,.8,.25,1),opacity .4s,filter .4s,box-shadow .4s}
+.deck .drag .dcard{transition:none}
+.deck .dcard img{display:block;max-width:100%;max-height:420px;width:auto;height:auto;pointer-events:none}
+.deck .dcard.on{border-color:var(--c);box-shadow:0 0 34px color-mix(in srgb,var(--c) 55%,transparent)}
 .dstage .gnav{z-index:30}
 .dbar{display:flex;align-items:center;gap:14px;padding:14px 4px 12px}
 .dplay{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--k);background:#07080c;color:var(--k);display:grid;place-items:center;cursor:pointer;box-shadow:0 0 14px color-mix(in srgb,var(--k) 35%,transparent)}
@@ -1038,7 +1038,7 @@ body.editing .sec,body.editing #v-programs,body.editing .shotad{outline:1px dash
 .glb.nocap #gtag,.glb.nocap #gcapt{display:none}
 #pg-trips .ppt{color:#fff}
 #pg-trips .cben li{border-color:color-mix(in srgb,var(--k) 45%,transparent);transition:transform .2s,box-shadow .2s}#pg-trips .cben li:hover{transform:translateY(-3px);box-shadow:0 0 22px color-mix(in srgb,var(--k) 30%,transparent)}
-@media(max-width:700px){.deck{padding:10px;border-radius:24px}.dstage{height:390px}.dcard{max-width:80%}.dcard img{max-height:350px}.dthumbs button{flex:none;width:58px;height:58px}}
+@media(max-width:700px){.deck{padding:10px;border-radius:24px}.dstage{height:390px}.deck .dcard{max-width:80%}.deck .dcard img{max-height:350px}.dthumbs button{flex:none;width:58px;height:58px}}
 .tline{position:relative;display:grid;gap:14px;padding-left:28px;max-width:860px}
 .tline:before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:3px;border-radius:3px;background:linear-gradient(#ff2e93,#1fb6ff,#3dff6e)}
 .tstop{position:relative;padding:16px;border-radius:18px;background:#0b0d14;border:1px solid color-mix(in srgb,var(--k) 45%,transparent)}
@@ -2607,7 +2607,7 @@ function renderSponsorsPerks(){const S=C.sponsor||DEF.sponsor,all=C.donors||[],P
  <div class="bperks">${P.map((p,i)=>`<article class="bperk${i===0?' bbig':''}" style="--k:${okColor(p.k)||DK[i%6]}"><em>${esc(p.kind||'')}</em><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p>${(p.tags||[]).length?`<ul>${p.tags.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}</article>`).join('')}</div>
  <p class="note">Tax exemption applies to purchases the academy makes for the program, and each retailer sets its own rules for accepting our exemption paperwork. Gifts are tax-deductible to the extent the law allows. EIN ${esc((C.donate||DEF.donate).ein||'')}.</p></section>
  <section class="sec" id="swall"><div class="rhead"><h2 class="pph">Our sponsors and donors</h2><button class="edbtn" data-edit="donors">Edit list</button></div><p class="sub">Thank you to everyone who backs the Jaguars.</p>
- <div class="dlist">${all.map(card).join('')}<div class="dcard" style="--k:#3dff6e;border-style:dashed"><span class="dlogo">+</span><span><em>YOUR NAME HERE</em><b>Join the Jaguars family</b><span>Sponsors and donors who want to be listed show up here.</span></span></div></div></section>
+ <div class="dlist">${all.map(card).join('')}</div></section>
  <section class="sec" id="sbecome"><h2 class="pph">Become a sponsor</h2><p class="sub">Businesses, groups and families are welcome. Tell Coach Steve what you have in mind, whether that is funding, gear, equipment or services, and he will reply with next steps.</p>
  <div class="btns" style="margin:0"><a class="btn hot" href="${esc(mail)}">Email Coach Steve</a><button class="btn" data-go="donate">Make a donation instead</button></div></section>`}
 function renderSupport(){renderDonate();renderSponsorsPerks();sStart()}
