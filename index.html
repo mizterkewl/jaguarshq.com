@@ -1936,7 +1936,7 @@ function renderTravel(){
  <section class="sec"><h2 class="pph">Court IQ</h2><p class="sub">Tap a position to see what Jaguars learn there.</p><div class="iq"><svg viewBox="0 0 500 420" class="iqc" aria-label="Half court with five positions"><g fill="none" stroke="#4ff3ff" stroke-width="3" opacity=".75"><rect x="10" y="10" width="480" height="400" rx="6"/><rect x="170" y="10" width="160" height="190"/><circle cx="250" cy="200" r="60"/><path d="M40 10v100a210 210 0 0 0 420 0V10"/><path d="M190 410a60 60 0 0 1 120 0"/></g><circle cx="250" cy="50" r="12" fill="none" stroke="#ff7a1a" stroke-width="4"/><line x1="220" y1="35" x2="280" y2="35" stroke="#fff" stroke-width="4"/>
  ${ROLES.map(([n,,c,,,xy],i)=>`<g class="iqp${i===posI?' on':''}" data-pos="${i}" style="--k:${c}" tabindex="0" role="button" aria-label="${ROLES[i][1]}"><circle cx="${xy[0]}" cy="${xy[1]}" r="26"/><text x="${xy[0]}" y="${xy[1]+8}">${n}</text></g>`).join('')}</svg><div class="iqinfo" id="iqinfo"></div></div></section>
  <section class="sec"><h2 class="pph">Game day bag check</h2><p class="sub">Tap each item as you pack. Your phone remembers it.</p><div class="gd"><div class="gdbar"><i id="gdbar"></i></div><div class="gdlist" id="gdlist"></div><button class="btn sm" id="gdreset">Unpack and start over</button></div></section>`+
- ppGallery('travel','Past trips in photos')+ppMore('travel');
+ ppMore('travel');
  roadInfo();posInfo();renderGD();requestAnimationFrame(()=>moveBus(roadI,true))}
 function roadInfo(){const r=ROAD[roadI];$('rinfo').style.setProperty('--k',r[1]);$('rinfo').innerHTML=`<b>Stop ${roadI+1} · ${esc(r[0])}</b><p>${esc(r[2])}</p>`;document.querySelectorAll('[data-road]').forEach((b,i)=>b.classList.toggle('on',i===roadI))}
 function moveBus(i,jump){const p=$('roadp'),bus=$('bus');if(!p||!bus)return;let L;try{L=p.getTotalLength()}catch(e){return}if(!L)return;const to=L*(i/(ROAD.length-1)),from=roadPos==null||jump?to:roadPos,t0=performance.now(),D=RM||jump?0:900;
@@ -2528,14 +2528,13 @@ const TKC={'College visit':'#1fb6ff','Field trip':'#3dff6e','Showcase':'#ff2e93'
 let tI=0,tTimer=null,tSl=[];
 function renderTrips(){const T=C.trips||[];
  tSl=[];T.forEach(t=>(t.photos||[]).forEach(x=>{const u=src(x);if(u)tSl.push({u,cap:t.title,sub:[t.when,t.place].filter(Boolean).join(' · ')})}));
- const extra=((progOf('travel')||{}).photos||[]).map(src).filter(Boolean);extra.forEach(u=>{if(!tSl.some(s=>s.u===u))tSl.push({u,cap:'On the road with the Jaguars',sub:'Travel basketball'})});
  if(tI>=tSl.length)tI=0;
  const places=[...new Set(T.map(t=>t.place).filter(Boolean))];
  $('pg-trips').innerHTML=`<span class="kick" style="--k:#4ff3ff">JAGUARS PROGRAM · ON THE ROAD</span><h2 style="margin:6px 0 4px">College visits and field trips</h2>
  <p class="sub">Jaguars learn off the court too. We take players to college campuses, showcases and trips that show them what's possible after high school. <button class="edbtn" data-edit="trips">Edit trips</button></p>
  ${tSl.length?`<div class="tslider" id="tslider" aria-roledescription="carousel" aria-label="Trip photos">${tSl.map((s,i)=>`<div class="ts${i===tI?' on':''}" aria-hidden="${i!==tI}"><img class="bg" src="${esc(s.u)}" alt=""><img class="fg" src="${esc(s.u)}" alt="${esc(s.cap)}" loading="${i<2?'eager':'lazy'}"><div class="tcap"><small>${esc(s.sub)}</small>${esc(s.cap)}</div></div>`).join('')}
-  <button class="gnav gp" data-tsl="-1" aria-label="Previous photo">‹</button><button class="gnav gn" data-tsl="1" aria-label="Next photo">›</button></div>
-  <div class="tdots">${tSl.map((_,i)=>`<button data-tdot="${i}" class="${i===tI?'on':''}" aria-label="Photo ${i+1}"></button>`).join('')}</div>`:''}
+  ${tSl.length>1?`<button class="gnav gp" data-tsl="-1" aria-label="Previous photo">‹</button><button class="gnav gn" data-tsl="1" aria-label="Next photo">›</button>`:''}</div>
+  ${tSl.length>1?`<div class="tdots">${tSl.map((_,i)=>`<button data-tdot="${i}" class="${i===tI?'on':''}" aria-label="Photo ${i+1}"></button>`).join('')}</div>`:''}`:''}
  ${places.length?`<section class="sec"><h2 class="pph">Where we've been</h2><div class="tmap">${places.map(p=>`<span>📍 ${esc(p)}</span>`).join('')}</div></section>`:''}
  <section class="sec"><h2 class="pph">Our travel history</h2><p class="sub">Newest first.</p><div class="tline">${T.map(t=>{const k=TKC[t.kind]||'#4ff3ff';return `<article class="tstop" style="--k:${k}"><div class="tw">${esc(t.when)}<span class="tkind">${esc(t.kind)}</span></div><h3>${esc(t.title)}</h3><div class="note" style="margin:0">${esc(t.place)}</div>${t.text?`<p>${esc(t.text)}</p>`:''}
   ${(t.photos||[]).length?`<div class="tph">${t.photos.map(src).filter(Boolean).map(u=>`<button data-lb="${esc(u)}" aria-label="Open photo"><img src="${esc(u)}" alt="${esc(t.title)}" loading="lazy"></button>`).join('')}</div>`:''}</article>`}).join('')||'<p class="sub">Trips are coming soon.</p>'}</div></section>
