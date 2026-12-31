@@ -2717,6 +2717,57 @@ renderAll();
 show();
 }
 </script>
+<!-- ===== NEWYEAR-DECOR START (delete from here to NEWYEAR-DECOR END to remove). Turns itself off when January 3, 2027 begins in New York. ===== -->
+<style id="jae-newyear-css">
+#ny27{--g:#ffb320;position:relative;overflow:hidden;margin-bottom:22px;border-radius:26px;border:1px solid #ffb320;background:radial-gradient(ellipse at 50% 130%,#ffb32038,transparent 62%),#0b0a10;box-shadow:0 0 34px #ffb32033,inset 0 0 30px #ffb32014;text-align:center;isolation:isolate}
+#ny27 canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+#ny27 .nyin{position:relative;padding:14px 18px;display:flex;align-items:center;justify-content:center;gap:8px 18px;flex-wrap:wrap}
+#ny27 b.nyh{font:400 clamp(17px,2.2vw,24px)/1.1 Bungee,Orbitron,system-ui,sans-serif;background:linear-gradient(100deg,#ffd98a,#ffb320 35%,#fff4d0 50%,#ffb320 65%,#ffd98a);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 10px #ffb32088);animation:nysh 5s linear infinite}
+@keyframes nysh{from{background-position:110% 0}to{background-position:-110% 0}}
+#ny27 .nyx{display:none}
+#ny27 .nyx small{display:block;color:var(--mute);font-size:14px}
+#ny27 .nyc{font:800 clamp(20px,3vw,30px)/1.2 Orbitron,system-ui,sans-serif;color:#fff;letter-spacing:.06em;text-shadow:0 0 12px #ffb320;font-variant-numeric:tabular-nums}
+#ny27 button{min-height:44px;padding:0 18px;border-radius:14px;border:1px solid #ffb320;background:#ffb32022;color:#fff;font:700 15px Rubik,system-ui,sans-serif;cursor:pointer;box-shadow:0 0 16px #ffb32044}
+#ny27 button:hover,#ny27 button:focus-visible{background:#ffb320;color:#140d00}
+body.nyhome #ny27 .nyin{flex-direction:column;padding:34px 18px 28px;gap:12px}
+body.nyhome #ny27 b.nyh{font-size:clamp(30px,5.4vw,64px)}
+body.nyhome #ny27 .nyx{display:block}
+body.ny27 .menubar{border-bottom-color:#ffb320;box-shadow:0 1px 14px #ffb32055}
+body.ny27 .window{border-color:#ffb32088;box-shadow:0 0 0 1px #000,0 40px 90px #000c,0 0 60px #ffb32033,0 0 120px #ff2e9322}
+@media(max-width:720px){body.ny27 .window{border-width:0}#ny27 button{display:none}body.nyhome #ny27 button{display:block}}
+@media(prefers-reduced-motion:reduce){#ny27 button{display:none!important}}
+@media print{#ny27{display:none}}
+</style>
+<script>
+(()=>{const END=Date.UTC(2027,0,3,5),NEW=Date.UTC(2027,0,1,5);if(Date.now()>=END)return;
+const inner=document.querySelector('#pane .inner');if(!inner)return;
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,small=innerWidth<=720;
+const el=document.createElement('section');el.id='ny27';el.setAttribute('aria-label','Happy New Year 2027');
+el.innerHTML='<canvas aria-hidden="true"></canvas><div class="nyin"><b class="nyh">Happy New Year 2027</b><div class="nyx"><small></small><div class="nyc"></div></div><button type="button">Launch fireworks</button></div>';
+inner.prepend(el);document.body.classList.add('ny27');
+const cv=el.querySelector('canvas'),x=cv.getContext('2d'),cd=el.querySelector('.nyc'),sm=el.querySelector('small'),cols=['#ffb320','#ffd98a','#ff2e93','#1fb6ff','#3dff6e','#4ff3ff'];
+let W=0,H=0,P=[],raf=0,seen=true,next=0,last=0,tm=0;
+const route=()=>document.body.classList.toggle('nyhome',['','home'].includes(location.hash.slice(1)));
+const clock=()=>{const n=Date.now();if(n>=END){clearInterval(tm);cancelAnimationFrame(raf);raf=0;seen=false;el.remove();document.body.classList.remove('ny27','nyhome');return}
+ if(n<NEW){const s=Math.floor((NEW-n)/1000),p=v=>String(v).padStart(2,'0');sm.textContent='Bronx countdown to 2027';cd.hidden=false;cd.textContent=p(Math.floor(s/3600))+':'+p(Math.floor(s/60)%60)+':'+p(s%60)}
+ else{sm.textContent='From our Jaguars family to yours';cd.hidden=true}};
+const size=()=>{const r=el.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,small?1.5:2);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0);if(still)pic()};
+const burst=(bx,by,n)=>{const c=cols[Math.random()*cols.length|0],v=Math.min(2.6,H/62);for(let i=0;i<n;i++){const a=i/n*6.283,s=v*(.55+Math.random()*.6);P.push({x:bx,y:by,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,c:Math.random()<.25?'#fff4d0':c})}};
+const side=()=>{const e=Math.random()*.24+.03;return W*(Math.random()<.5?e:1-e)};
+const conf=()=>P.push({x:Math.random()*W,y:-6,vx:(Math.random()-.5)*.5,vy:.5+Math.random()*.7,l:1,k:1,r:Math.random()*6,c:cols[Math.random()*cols.length|0]});
+const pic=()=>{x.clearRect(0,0,W,H);for(const [a,b,c] of [[.12,.42,0],[.88,.4,2],[.24,.75,3],[.77,.78,1]]){x.strokeStyle=cols[c];x.globalAlpha=.55;x.lineWidth=1.6;for(let i=0;i<16;i++){const t=i/16*6.283,q=H*.2;x.beginPath();x.moveTo(W*a+Math.cos(t)*q*.4,H*b+Math.sin(t)*q*.4);x.lineTo(W*a+Math.cos(t)*q,H*b+Math.sin(t)*q);x.stroke()}}};
+const frame=t=>{raf=0;if(!seen||document.hidden)return;raf=requestAnimationFrame(frame);const k=Math.min(3,(t-last)/16.7||1);last=t;
+ if(t>next){burst(side(),H*(.2+Math.random()*.5),small?22:36);next=t+(small?1700:1100)+Math.random()*900}
+ if(P.length<(small?90:260)&&Math.random()<(small?.05:.12)*k)conf();
+ x.clearRect(0,0,W,H);P=P.filter(p=>p.l>0&&p.y<H+8);
+ for(const p of P){p.x+=p.vx*k;p.y+=p.vy*k;if(p.k){p.r+=.06*k;x.globalAlpha=.75;x.fillStyle=p.c;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillRect(-3,-1.6*Math.abs(Math.cos(p.r)),6,3.2*Math.abs(Math.cos(p.r)));x.restore()}
+  else{p.vy+=.022*k;p.vx*=.985;p.l-=.014*k;x.globalAlpha=Math.max(0,p.l);x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,1.7,0,7);x.fill()}}};
+const go=()=>{if(!still&&!raf&&seen&&!document.hidden){last=performance.now();raf=requestAnimationFrame(frame)}};
+el.querySelector('button').onclick=()=>{for(let i=0;i<(small?3:6);i++)setTimeout(()=>{burst(i%2?W*(.05+Math.random()*.22):W*(.73+Math.random()*.22),H*(.2+Math.random()*.5),small?24:40);go()},i*170)};
+route();clock();size();tm=setInterval(clock,1000);addEventListener('hashchange',()=>{route();setTimeout(size,30)});
+new ResizeObserver(size).observe(el);new IntersectionObserver(e=>{seen=e[0].isIntersecting;go()}).observe(el);document.addEventListener('visibilitychange',go);go()})();
+</script>
+<!-- ===== NEWYEAR-DECOR END ===== -->
 </body>
 </html>
 
