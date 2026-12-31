@@ -1492,9 +1492,9 @@ document.addEventListener('play',e=>{if(e.target.tagName==='VIDEO')document.quer
 
 /* ---------- news bulletin ---------- */
 let nI=0,nPaused=false,nT0=performance.now();const NDUR=6000;
-const NMAX=12;
+const NMAX=12,NHOME=6; /* NMAX: stories kept; NHOME: newest stories on the home page */
 const newsSort=L=>L.map((x,i)=>[x,i]).sort((a,b)=>String(b[0].date||'').localeCompare(String(a[0].date||''))||((+b[0].ts||0)-(+a[0].ts||0))||(a[1]-b[1])).map(p=>p[0]);
-const NEWS=()=>newsSort(C.news).slice(0,NMAX);
+const NEWS=()=>newsSort(C.news).slice(0,NHOME);
 function renderNews(){const N=NEWS();if(nI>=N.length)nI=0;
  $('blist').innerHTML=N.map((n,i)=>{const k=okColor(n.k);return `<li class="${i===nI?'cur':''}" style="--k:${k}" data-ni="${i}" tabindex="0" role="link" aria-label="Read: ${esc(n.title)}"><div class="dt">${dObj(n.date).toLocaleDateString('en-US',{month:'short'})}<b>${dObj(n.date).getDate()}</b></div><div class="btx">${(n.img&&n.img.length)?`<span class="bimgs">${n.img.map((u,j)=>`<img class="bpic" src="${esc(u)}" alt="${esc(n.alt||n.title)}${n.img.length>1?' ('+(j+1)+')':''}" loading="lazy">`).join('')}</span>`:n.postGrad?'<a href="jaguars-post-grad.webp" target="_blank" rel="noopener" style="flex:none;width:min(160px,100%);text-align:center;color:var(--k);font-size:14px"><img src="jaguars-post-grad.webp" style="display:block;width:100%;height:auto;border-radius:10px" alt="Jaguars Post-Grad summer camp circuit">View full poster</a>':n.pid&&pById(n.pid)&&pById(n.pid).photo?`<img class="bph" src="${src(pById(n.pid).photo)}" alt="${esc(pById(n.pid).name)}" loading="lazy">`:''}<div><h3>${esc(n.title)}</h3><p>${esc(n.text)}</p><span class="bmore">Read the full story ›</span></div></div><span class="tag" style="--k:${k}">${esc(n.tag)}</span></li>`}).join('');
  const b=$('bnow');b.classList.remove('in');void b.offsetWidth;b.classList.add('in');b.textContent=N.length?N[nI].title:'No news yet.'}
@@ -2672,7 +2672,7 @@ function edRender(){const {key,draft,idx}=ED,S=SCH[key];const body=$('edbody');
  $('edtitle').textContent='Edit · '+S.label;
  if(S.list){
   const item=idx>=0?draft[idx]:null;
-  body.innerHTML=`<div class="edgrid"><div class="edlist"><button class="btn sm hot" id="edadd">+ Add new</button>${key==='news'?`<p class="note">Only the ${NMAX} newest stories show. Saving a new one removes the oldest.</p>`:''}<ol>${draft.map((it,i)=>`<li class="${i===idx?'cur':''}"><button class="edpick" data-pick="${i}">${esc(S.name(it))}</button><span><button data-mv="${i}" data-d="-1" aria-label="Move up" ${i===0?'disabled':''}>↑</button><button data-mv="${i}" data-d="1" aria-label="Move down" ${i===draft.length-1?'disabled':''}>↓</button><button data-del="${i}" aria-label="Remove ${esc(S.name(it))}">✕</button></span></li>`).join('')}</ol>${draft.length?'':'<p class="note">Nothing here yet.</p>'}</div>
+  body.innerHTML=`<div class="edgrid"><div class="edlist"><button class="btn sm hot" id="edadd">+ Add new</button>${key==='news'?`<p class="note">The ${NHOME} newest stories show on the home page. All News keeps the ${NMAX} newest. Saving a new one removes the oldest.</p>`:''}<ol>${draft.map((it,i)=>`<li class="${i===idx?'cur':''}"><button class="edpick" data-pick="${i}">${esc(S.name(it))}</button><span><button data-mv="${i}" data-d="-1" aria-label="Move up" ${i===0?'disabled':''}>↑</button><button data-mv="${i}" data-d="1" aria-label="Move down" ${i===draft.length-1?'disabled':''}>↓</button><button data-del="${i}" aria-label="Remove ${esc(S.name(it))}">✕</button></span></li>`).join('')}</ol>${draft.length?'':'<p class="note">Nothing here yet.</p>'}</div>
   <div class="edform">${item?S.f.map(f=>edField(f,item[f[0]],idx+'.'+f[0])).join(''):'<p class="note">Pick an item to edit, or add a new one.</p>'}</div></div>`;
  }else body.innerHTML=`<div class="edform">${S.f.map(f=>edField(f,draft[f[0]],f[0])).join('')}</div>`;
 }
