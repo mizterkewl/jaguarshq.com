@@ -988,14 +988,32 @@ body.editing .sec,body.editing #v-programs,body.editing .shotad{outline:1px dash
 .dcard{display:flex;gap:12px;align-items:center;padding:14px;border-radius:18px;background:#0b0d14;border:1px solid color-mix(in srgb,var(--k) 45%,transparent)}
 .dcard .dlogo{flex:none;width:56px;height:56px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--k) 22%,#0b0d14);color:#fff;font:800 20px/1 Orbitron,sans-serif;overflow:hidden}.dcard .dlogo img{width:100%;height:100%;object-fit:cover}
 .dcard b{display:block;color:#fff}.dcard em{display:block;font-style:normal;font:700 11px/1.4 Orbitron,sans-serif;letter-spacing:.12em;color:var(--k)}.dcard span{font-size:13px;color:#c9cfe2}
-.tslider{position:relative;border-radius:24px;overflow:hidden;border:1px solid #4ff3ff55;background:#05060a;aspect-ratio:3/2;max-width:600px;margin:0 auto;width:100%}
-.tslider .ts{position:absolute;inset:0;opacity:0;transition:opacity .7s}.tslider .ts.on{opacity:1}
-.tslider .ts img.bg{position:absolute;inset:-20px;width:calc(100% + 40px);height:calc(100% + 40px);object-fit:cover;filter:blur(18px) brightness(.45)}
-.tslider .ts img.fg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.tslider .tcap{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 16px;background:linear-gradient(180deg,transparent,#07080cee);font-weight:700}
-.tslider .tcap small{display:block;font:700 11px/1.4 Orbitron,sans-serif;letter-spacing:.14em;color:#4ff3ff}
-.tslider .gnav{z-index:2}
-.tdots{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}.tdots button{width:10px;height:10px;padding:0;border-radius:50%;border:0;background:#ffffff40;cursor:pointer}.tdots button.on{background:#4ff3ff;box-shadow:0 0 8px #4ff3ff}
+.deck{--k:#4ff3ff;position:relative;margin-top:16px;border-radius:28px;padding:14px;background:#0b0d14;border:1px solid color-mix(in srgb,var(--k) 45%,transparent);box-shadow:0 0 40px color-mix(in srgb,var(--k) 22%,transparent);transition:border-color .5s,box-shadow .5s}
+.dstage{position:relative;height:470px;border-radius:20px;overflow:hidden;background:#05060a;perspective:1300px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.dstage.drag{cursor:grabbing}
+.dglow{position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(26px) brightness(.34) saturate(1.3)}
+.dstage:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 108%,color-mix(in srgb,var(--k) 40%,transparent),transparent 58%)}
+.dcard{position:absolute;left:50%;top:50%;z-index:1;width:max-content;max-width:min(72%,700px);padding:0;border:2px solid color-mix(in srgb,var(--c) 55%,transparent);border-radius:18px;overflow:hidden;background:#0b0d14;cursor:inherit;transform:translate(-50%,-50%);transition:transform .55s cubic-bezier(.2,.8,.25,1),opacity .4s,filter .4s,box-shadow .4s}
+.drag .dcard{transition:none}
+.dcard img{display:block;max-width:100%;max-height:420px;width:auto;height:auto;pointer-events:none}
+.dcard.on{border-color:var(--c);box-shadow:0 0 34px color-mix(in srgb,var(--c) 55%,transparent)}
+.dstage .gnav{z-index:30}
+.dbar{display:flex;align-items:center;gap:14px;padding:14px 4px 12px}
+.dplay{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--k);background:#07080c;color:var(--k);display:grid;place-items:center;cursor:pointer;box-shadow:0 0 14px color-mix(in srgb,var(--k) 35%,transparent)}
+.dplay svg{width:18px;height:18px;fill:currentColor}
+.dcount{flex:none;font:800 1.25rem/1 Orbitron,system-ui,sans-serif;color:#fff;text-shadow:0 0 10px var(--k)}.dcount em{font-style:normal;font-size:.8rem;color:var(--mute);text-shadow:none}
+.dprog{flex:1;height:4px;border-radius:9px;background:#ffffff14;overflow:hidden}.dprog i{display:block;height:100%;width:0;background:var(--k);box-shadow:0 0 10px var(--k)}
+.dprog i.run{animation:dprog 5s linear forwards}@keyframes dprog{from{width:0}to{width:100%}}
+.deck.hold .dprog i.run{animation-play-state:paused}
+.dthumbs{display:flex;gap:10px;overflow-x:auto;padding:6px 4px 8px;scrollbar-width:thin;scrollbar-color:#ffffff30 transparent}
+.dthumbs button{flex:1 0 64px;max-width:110px;height:64px;padding:0;border-radius:14px;overflow:hidden;border:2px solid #ffffff22;background:#0b0d14;cursor:pointer;opacity:.6;transition:all .25s}
+.dthumbs img{display:block;width:100%;height:100%;object-fit:cover}
+.dthumbs button:hover,.dthumbs button:focus-visible{opacity:1;transform:translateY(-3px);border-color:var(--c)}
+.dthumbs button.on{opacity:1;border-color:var(--c);box-shadow:0 0 14px var(--c)}
+.glb.nocap #gtag,.glb.nocap #gcapt{display:none}
+#pg-trips .ppt{color:#fff}
+#pg-trips .cben li{border-color:color-mix(in srgb,var(--k) 45%,transparent);transition:transform .2s,box-shadow .2s}#pg-trips .cben li:hover{transform:translateY(-3px);box-shadow:0 0 22px color-mix(in srgb,var(--k) 30%,transparent)}
+@media(max-width:700px){.deck{padding:10px;border-radius:24px}.dstage{height:390px}.dcard{max-width:80%}.dcard img{max-height:350px}.dthumbs button{flex:none;width:58px;height:58px}}
 .tline{position:relative;display:grid;gap:14px;padding-left:28px;max-width:860px}
 .tline:before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:3px;border-radius:3px;background:linear-gradient(#ff2e93,#1fb6ff,#3dff6e)}
 .tstop{position:relative;padding:16px;border-radius:18px;background:#0b0d14;border:1px solid color-mix(in srgb,var(--k) 45%,transparent)}
@@ -1020,7 +1038,7 @@ body.editing .sec,body.editing #v-programs,body.editing .shotad{outline:1px dash
 .cben b{display:block;color:#fff}.cben span{font-size:14px;color:#c9cfe2}
 .srcs{font-size:12px;color:var(--mute);margin-top:10px}.srcs a{color:var(--cyan)}
 @media(max-width:600px){.dhero{min-height:300px}.dhero .dtx{padding:18px}}
-@media(prefers-reduced-motion:reduce){.dhero .dslides img,.tslider .ts{transition:none}}
+@media(prefers-reduced-motion:reduce){.dhero .dslides img{transition:none}.dprog{visibility:hidden}}
 
 .pcx{margin-top:26px}
 .pcxst{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:12px 0 16px}
@@ -2151,7 +2169,7 @@ function renderGallery(){const all=gItems();if(typeof HALL!=='undefined'&&HALL.b
 function gOpen(i,list){if(list)gList=list;if(!gList.length)return;gI=(i+gList.length)%gList.length;const it=gList[gI],k=GK[it.cat][2],d=$('glb');
  d.style.setProperty('--k',k);const im=$('glbimg');im.classList.remove('in');void im.offsetWidth;im.src=it.u;im.alt=it.cap;im.classList.add('in');
  $('gtag').textContent=GK[it.cat][1].toUpperCase();$('gtag').style.setProperty('--k',k);$('gcapt').textContent=it.cap;$('gctr').textContent=(gI+1)+' / '+gList.length;
- d.classList.toggle('one',gList.length<2);
+ d.classList.toggle('one',gList.length<2);d.classList.toggle('nocap',!!it.nc);
  if(!d.open){try{d.showModal()}catch(e){d.setAttribute('open','')}try{history.pushState({jaeLb:1},'')}catch(e){}}}
 function gStop(){clearInterval(gAuto);gAuto=null;$('gbar').style.transition='none';$('gbar').style.width='0'}
 function gPlay(){gStop();const tick=()=>{const b=$('gbar');b.style.transition='none';b.style.width='0';void b.offsetWidth;b.style.transition='width 3.6s linear';b.style.width='100%'};tick();gAuto=setInterval(()=>{gOpen(gI+1);tick()},3600)}
@@ -2534,7 +2552,7 @@ document.addEventListener('submit',e=>{if(e.target.id!=='donf')return;e.preventD
 const TKC={'College visit':'#1fb6ff','Field trip':'#3dff6e','Showcase':'#ff2e93','Tournament trip':'#ffb320','College camp':'#b06bff','Community event':'#4ff3ff'};
 /* college visit photos, in the order they show; they come before the photos in the travel history */
 const CTRIPS=Array.from({length:8},(_,i)=>`media/college-${String(i+1).padStart(2,'0')}.webp`);
-let tI=0,tTimer=null,tSl=[];
+let tI=0,tTimer=null,tSl=[],tPlay=!RM,tHold=false,tLeft=5000,tAt=0;const DKC=['#4ff3ff','#ff2e93','#3dff6e','#ffb320','#b06bff','#1fb6ff'];
 /* campus visit checklist, saved on the visitor's device */
 const CV=['Take the campus tour','See a first-year dorm room','Eat in the dining hall','Sit in on a class','Visit the library and tutoring center','See the gym and fitness center','Ask a student: what would you change here?','Ask a student: what was hardest about leaving high school?','Ask admissions: what grades and classes do you look for?','Ask financial aid: what help is there, and when is it due?','Walk around the neighborhood','Write down what you liked and what you didn’t'];
 function renderCV(){const l=$('cvlist');if(!l)return;const d=LS.get('jae-visit',[]);l.innerHTML=CV.map((t,i)=>`<button data-cv="${i}" aria-pressed="${d.includes(i)}"><i></i>${esc(t)}</button>`).join('');const b=$('cvbar');b.style.width=Math.round(100*d.length/CV.length)+'%';b.parentElement.dataset.t=d.length===CV.length?'All done. Talk it over on the ride home.':d.length+' of '+CV.length+' done'}
@@ -2542,11 +2560,10 @@ function renderTrips(){const T=C.trips||[];
  tSl=CTRIPS.map((u,i)=>({u,alt:`Jaguars college visit photo ${i+1}`}));T.forEach(t=>(t.photos||[]).forEach(x=>{const u=src(x);if(u)tSl.push({u,alt:t.title})}));
  if(tI>=tSl.length)tI=0;
  const places=[...new Set(T.map(t=>t.place).filter(Boolean))];
- $('pg-trips').innerHTML=`<span class="kick" style="--k:#4ff3ff">JAGUARS PROGRAM · ON THE ROAD</span><h2 style="margin:6px 0 4px">College visits and field trips</h2>
+ $('pg-trips').innerHTML=`<span class="kick" style="--k:#4ff3ff">JAGUARS PROGRAM · ON THE ROAD</span><h2 class="ppt" style="--k:#4ff3ff;margin:10px 0 12px">College visits and field trips</h2>
  <p class="sub">Jaguars learn off the court too. We take players to college campuses, showcases and trips that show them what's possible after high school. <button class="edbtn" data-edit="trips">Edit trips</button></p>
- ${tSl.length?`<div class="tslider" id="tslider" aria-roledescription="carousel" aria-label="Trip photos">${tSl.map((s,i)=>`<div class="ts${i===tI?' on':''}" aria-hidden="${i!==tI}"><img class="bg" loading="lazy" src="${esc(s.u)}" alt=""><img class="fg" loading="lazy" src="${esc(s.u)}" alt="${esc(s.alt)}"></div>`).join('')}
-  ${tSl.length>1?`<button class="gnav gp" data-tsl="-1" aria-label="Previous photo">‹</button><button class="gnav gn" data-tsl="1" aria-label="Next photo">›</button>`:''}</div>
-  ${tSl.length>1?`<div class="tdots">${tSl.map((_,i)=>`<button data-tdot="${i}" class="${i===tI?'on':''}" aria-label="Photo ${i+1}"></button>`).join('')}</div>`:''}`:''}
+ ${tSl.length?`<div class="deck" id="deck" role="region" aria-roledescription="carousel" aria-label="College visit photos"><div class="dstage" id="dstage"><div class="dglow" id="dglow"></div>${tSl.map((s,i)=>`<button class="dcard" data-dk="${i}" style="--c:${DKC[i%6]}" aria-label="Open photo ${i+1} full size"><img src="${esc(s.u)}" alt="${esc(s.alt)}" draggable="false"></button>`).join('')}${tSl.length>1?'<button class="gnav gp" data-tsl="-1" aria-label="Previous photo">‹</button><button class="gnav gn" data-tsl="1" aria-label="Next photo">›</button>':''}</div>
+ ${tSl.length>1?`<div class="dbar"><button class="dplay" id="dplay"></button><span class="dcount" id="dcount"></span><span class="dprog"><i id="dprog"></i></span></div><div class="dthumbs" id="dthumbs">${tSl.map((s,i)=>`<button data-tdot="${i}" style="--c:${DKC[i%6]}" aria-label="Show photo ${i+1}"><img src="${esc(s.u)}" alt=""></button>`).join('')}</div>`:''}</div>`:''}
  <section class="sec" id="trips-why"><h2 class="pph">Why campus visits matter</h2><p class="sub">A website shows you the best photos. A visit shows you an ordinary day.</p><ul class="cben"><li style="--k:#1fb6ff"><span><b>You get the real picture</b><span>You can walk the paths, step inside a dorm and sit in on a class. A brochure can’t do that for you.</span></span></li><li style="--k:#ff2e93"><span><b>You can ask people directly</b><span>Students, professors, admissions and financial aid staff are all in one place, so you can get answers from the people who know.</span></span></li><li style="--k:#3dff6e"><span><b>You find out what you like</b><span>Big or small, city or quiet town, close to home or far away. It’s easier to know after you’ve stood on a few campuses.</span></span></li><li style="--k:#ffb320"><span><b>Your family sees it too</b><span>Parents can hear the same information, ask about cost and safety, and talk it over with you on the ride home.</span></span></li></ul>
  <div class="note" style="margin-top:14px"><b>What the research says:</b> University of Arkansas researchers followed nearly 1,500 eighth graders. Some were picked by lottery to go on college campus visits, and the rest only got an information packet. The students who visited knew more about college, talked about it more, and were more likely to sign up for advanced classes in ninth grade. The study had not yet measured whether they went on to college. <a href="https://news.uark.edu/articles/56021/new-study-suggests-campus-visits-inspire-eighth-graders-to-prepare-for-college" target="_blank" rel="noopener">Read about the study</a></div></section>
  <section class="sec" id="trips-learn"><h2 class="pph">What you can learn on a visit</h2><p class="sub">The tour is only the start. Here is what to pay attention to.</p><ul class="cben"><li style="--k:#1fb6ff"><span><b>Classes</b><span>How big they are, who teaches them, and whether students speak up or just listen.</span></span></li><li style="--k:#ff2e93"><span><b>Daily life</b><span>What the dorms look like, what the food is like, and what people do on a weekend.</span></span></li><li style="--k:#3dff6e"><span><b>Help when you need it</b><span>Where to find tutoring, health and counseling services, disability support and career advice.</span></span></li><li style="--k:#ffb320"><span><b>What it costs</b><span>Which financial aid is available, when the deadlines are, and what jobs students can get on campus.</span></span></li><li style="--k:#b06bff"><span><b>The neighborhood</b><span>How safe it feels, how you would get around, and how you would get home for a break.</span></span></li><li style="--k:#4ff3ff"><span><b>Life as an athlete</b><span>How players fit practice, travel and classwork into one week, and who helps them keep up.</span></span></li></ul></section>
@@ -2559,11 +2576,33 @@ function renderTrips(){const T=C.trips||[];
   ${(t.photos||[]).length?`<div class="tph">${t.photos.map(src).filter(Boolean).map(u=>`<button data-lb="${esc(u)}" aria-label="Open photo"><img src="${esc(u)}" alt="${esc(t.title)}" loading="lazy"></button>`).join('')}</div>`:''}</article>`}).join('')||'<p class="sub">Trips are coming soon.</p>'}</div></section>
  <section class="sec"><h2 class="pph">Why we hit the road</h2><ul class="cben"><li style="--k:#1fb6ff"><span><b>See college up close</b><span>Walking a campus makes college real and gives players a goal to work toward.</span></span></li><li style="--k:#ff2e93"><span><b>Get seen</b><span>Showcases and camps put Jaguars in front of college coaches.</span></span></li><li style="--k:#3dff6e"><span><b>Grow as a team</b><span>Long rides, team meals and new places build trust and leadership.</span></span></li></ul>
  <div class="btns"><button class="btn hot" data-go="sponsors">Sponsor a trip</button><button class="btn" data-go="travel">Travel basketball</button></div></section>`+ppMore('trips');
- renderCV();tAuto()}
-function tGo(i){const s=document.querySelectorAll('#tslider .ts');if(!s.length)return;tI=(i+s.length)%s.length;s.forEach((x,j)=>{x.classList.toggle('on',j===tI);x.setAttribute('aria-hidden',j!==tI)});document.querySelectorAll('[data-tdot]').forEach((b,j)=>b.classList.toggle('on',j===tI))}
-function tAuto(){clearInterval(tTimer);if(!RM&&tSl.length>1)tTimer=setInterval(()=>{if(location.hash.slice(1)==='trips')tGo(tI+1)},5000)}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-tsl]');if(b){tGo(tI+ +b.dataset.tsl);tAuto();return}const d=e.target.closest('[data-tdot]');if(d){tGo(+d.dataset.tdot);tAuto()}});
-{let x0=null;document.addEventListener('touchstart',e=>{if(e.target.closest('#tslider'))x0=e.touches[0].clientX},{passive:true});document.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>40){tGo(tI+(dx<0?1:-1));tAuto()}})}
+ renderCV();tGo(tI);tAuto()}
+/* photo deck: f is the drag offset in cards */
+function tLay(f=0){const n=tSl.length,st=$('dstage');if(!st)return;const w=st.clientWidth||800;st.querySelectorAll('.dcard').forEach((x,i)=>{let o=i-tI;if(o>n/2)o-=n;if(o<-n/2)o+=n;o+=f;const a=Math.abs(o),c=Math.max(-2,Math.min(2,o));
+ x.style.transform=`translate(-50%,-50%) translateX(${c*w*.3}px) rotateY(${-Math.max(-1,Math.min(1,o))*32}deg) scale(${1-Math.min(a,2)*.2})`;x.style.zIndex=20-Math.round(a*4);x.style.opacity=a>2.4?0:1-Math.min(a,2)*.22;x.style.filter=a<.5?'none':'brightness(.55)';x.style.pointerEvents=a>2.4?'none':''})}
+function tGo(i){const n=tSl.length,d=$('deck');if(!n||!d)return;tI=(i%n+n)%n;d.style.setProperty('--k',DKC[tI%6]);$('dglow').style.backgroundImage=`url("${tSl[tI].u}")`;
+ d.querySelectorAll('.dcard').forEach((x,j)=>{const on=j===tI;x.classList.toggle('on',on);x.tabIndex=on?0:-1;x.setAttribute('aria-hidden',!on)});tLay();
+ if($('dcount'))$('dcount').innerHTML=`${String(tI+1).padStart(2,'0')} <em>/ ${String(n).padStart(2,'0')}</em>`;
+ const s=$('dthumbs');if(s)s.querySelectorAll('button').forEach((b,j)=>{const on=j===tI;b.classList.toggle('on',on);b.setAttribute('aria-current',on);if(on)s.scrollTo({left:b.offsetLeft-s.offsetLeft-s.clientWidth/2+b.offsetWidth/2,behavior:RM?'auto':'smooth'})})}
+function tRun(ms){clearTimeout(tTimer);if(!tPlay||tHold||tSl.length<2)return;tLeft=ms;tAt=Date.now();tTimer=setTimeout(()=>{if(location.hash.slice(1)==='trips'&&!$('glb').open)tGo(tI+1);tAuto()},ms)}
+function tAuto(){const b=$('dplay'),g=$('dprog');if(!b)return;b.setAttribute('aria-label',tPlay?'Pause slideshow':'Play slideshow');b.innerHTML=tPlay?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>';
+ g.classList.remove('run');void g.offsetWidth;clearTimeout(tTimer);tLeft=5000;if(tPlay){g.classList.add('run');tRun(5000)}}
+function tPause(h){if(h===tHold)return;tHold=h;$('deck')?.classList.toggle('hold',h);if(h){clearTimeout(tTimer);tLeft=Math.max(300,tLeft-(Date.now()-tAt))}else tRun(tLeft)}
+{let x0=null,dx=0,moved=false;const D='#dstage';
+ document.addEventListener('pointerdown',e=>{moved=false;if(e.button||!e.target.closest(D)||e.target.closest('.gnav')||tSl.length<2)return;x0=e.clientX;dx=0});
+ document.addEventListener('pointermove',e=>{if(x0==null)return;dx=e.clientX-x0;if(Math.abs(dx)>6){if(!moved){moved=true;$('dstage').classList.add('drag');tPause(true)}tLay(Math.max(-1.4,Math.min(1.4,dx/($('dstage').clientWidth*.3))))}});
+ const end=c=>{if(x0==null)return;x0=null;$('dstage').classList.remove('drag');if(!moved)return;tHold=true;tPause(false);if(!c&&Math.abs(dx)>40)tGo(tI+(dx<0?1:-1));else tLay();tAuto()};
+ document.addEventListener('pointerup',()=>end(false));document.addEventListener('pointercancel',()=>end(true));
+ document.addEventListener('click',e=>{const t=e.target;let b;
+  if(t.closest(D)&&moved){moved=false;return}
+  if(b=t.closest('[data-tsl]')){tGo(tI+ +b.dataset.tsl);tAuto();return}
+  if(b=t.closest('[data-tdot]')){tGo(+b.dataset.tdot);tAuto();return}
+  if(t.closest('#dplay')){tPlay=!tPlay;tAuto();return}
+  if(b=t.closest('[data-dk]')){const i=+b.dataset.dk;if(i!==tI){tGo(i);tAuto()}else{gOpen(i,tSl.map(s=>({u:s.u,cat:'team',cap:s.alt,nc:1})))}}});
+ document.addEventListener('mouseover',e=>{if(matchMedia('(hover:hover)').matches&&$('deck'))tPause(!!e.target.closest('#dstage'))});
+ document.addEventListener('keydown',e=>{if((e.key!=='ArrowLeft'&&e.key!=='ArrowRight')||location.hash.slice(1)!=='trips'||e.altKey||e.ctrlKey||e.metaKey||document.querySelector('dialog[open]')||e.target.closest('input,textarea,select,[contenteditable]'))return;e.preventDefault();const f=document.activeElement?.closest?.('[data-dk]');tGo(tI+(e.key==='ArrowRight'?1:-1));if(f)document.querySelector('.dcard.on').focus({preventScroll:true});tAuto()});
+ addEventListener('resize',()=>tLay());addEventListener('hashchange',()=>setTimeout(()=>{if(location.hash.slice(1)==='trips'){tLay();tAuto()}},50));
+ $('glb').addEventListener('close',()=>{if(gList[0]&&gList[0].nc&&location.hash.slice(1)==='trips'){tGo(gI);tAuto()}})}
 
 /* ---------- college camps (travel page) ---------- */
 const CTK={'Elite camp':'#ff2e93','Prospect camp':'#1fb6ff','Exposure showcase':'#ffb320','Team camp':'#3dff6e','Skills camp':'#b06bff'};
