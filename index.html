@@ -857,7 +857,8 @@ body.editing .sec,body.editing #v-programs,body.editing .shotad{outline:1px dash
 }
 @media(max-width:400px){.pphero .ppslides,.pphero .ppshade{height:300px}.pphero .ppdots{top:270px}.pphero .ppdots.ppcount{top:250px}}
 
-/* ---------- App promo: header button and strip above the footer ---------- */
+/* ---------- App promo, home page only: header button and strip above the footer ---------- */
+body:not(.athome) .mbapp,body:not(.athome) .appx{display:none}
 .mbapp{display:inline-flex;align-items:center;gap:7px;height:26px;padding:0 11px 0 4px;border-radius:999px;border:1px solid #1fb6ff99;background:#1fb6ff22;color:#fff;font:700 13px Rubik,system-ui,sans-serif;text-decoration:none;white-space:nowrap;flex:none}
 .mbapp img{width:18px;height:18px;border-radius:5px;display:block}.menubar .mbapp span{color:#fff}
 .mbapp:hover,.mbapp:focus-visible{background:#1fb6ff55;border-color:#1fb6ff}
@@ -869,14 +870,34 @@ body.editing .sec,body.editing #v-programs,body.editing .shotad{outline:1px dash
 .appx-b.tx{padding:14px 22px;border-radius:999px;background:#fff;color:#06070b;font:700 16px Rubik,system-ui,sans-serif;text-decoration:none;text-align:center}
 @media(max-width:720px){
  .mbapp{height:36px;padding:0 11px;font-size:14px}.mbapp img{display:none}
- header.menubar{gap:8px}.menubar #mclock{display:none}.menubar .mblogo,.menubar .mbmenu{flex:none}
- .menubar .mbtitle{color:#fff;text-shadow:none;font-size:12px;line-height:1.2;white-space:normal;max-width:none;flex:0 1 auto;min-width:0}.menubar .sp{min-width:0}
+ .athome .menubar #mclock{display:none}.athome .menubar .mblogo{flex:none}
  .appx{margin:36px 16px 0;padding:20px 18px;grid-template-columns:auto 1fr;gap:14px 16px}
  .appx-ic{width:72px;height:72px;border-radius:17px}.appx h2{font-size:20px}.appx p{font-size:15px}
  .appx-b{grid-column:1/-1;justify-self:center;padding:8px 14px}
 }
-@media(max-width:380px){header.menubar{gap:7px;padding-left:10px;padding-right:10px}.menubar .mbtitle{font-size:11px}.mbapp{padding:0 9px;font-size:13px}.menubar .mbmenu{padding:0 10px;font-size:13px}}
-@media print{.appx,.mbapp{display:none}}
+/* Side menu app tile. Small by default; full size, and the location note, only when the menu has room (more is needed while the New Year balloons are up). */
+.sideapp{position:relative;flex:none;margin-top:auto;height:64px;display:flex;align-items:center;gap:10px;padding:0 10px;border-radius:16px;overflow:hidden;background:linear-gradient(135deg,#c4126c,#5a1a9c);color:#fff;text-decoration:none}
+.sideapp:hover,.sideapp:focus-visible{filter:brightness(1.12)}
+.sa-i{width:40px;height:40px;border-radius:10px;display:block;flex:none}.sa-t{min-width:0}
+.sideapp b{display:block;width:76px;font:700 14px/1.15 Rubik,system-ui,sans-serif;color:#fff}
+.sideapp em{display:block;margin-top:3px;font:600 13px/1.15 Rubik,system-ui,sans-serif;color:#ffe08a;white-space:nowrap}.sideapp em::after{content:" ›"}
+.sa-p{position:absolute;right:8px;top:9px;width:50px;height:94px;border:2px solid #06070b;border-radius:10px;overflow:hidden;background:#12060f;box-shadow:0 0 0 1px #ffffff55,0 6px 14px #0008;transform:rotate(5deg)}.sa-p img{display:block;width:100%;height:auto}
+.side .sideapp+.foot{display:none;margin-top:8px;flex:none}
+@media(min-width:721px) and (min-height:856px){body:not(.ny27) .side .sideapp+.foot{display:block}}
+@media(min-width:721px) and (min-height:978px){body.ny27 .side .sideapp+.foot{display:block}}
+@media(min-width:721px) and (min-height:944px){
+ body:not(.ny27) .sideapp{height:150px;display:block;padding:12px}
+ body:not(.ny27) .sideapp b{width:92px;margin-top:9px;font-size:16px}
+ body:not(.ny27) .sideapp em{display:inline-block;margin-top:9px;padding:6px 10px;border-radius:999px;background:#fff;color:#5a1a9c;font-weight:700;font-size:13px;white-space:nowrap}body:not(.ny27) .sideapp em::after{content:none}
+ body:not(.ny27) .sa-p{right:10px;top:16px;width:80px;height:150px;border-width:3px;border-radius:15px}
+}
+@media(min-width:721px) and (min-height:1066px){
+ body.ny27 .sideapp{height:150px;display:block;padding:12px}
+ body.ny27 .sideapp b{width:92px;margin-top:9px;font-size:16px}
+ body.ny27 .sideapp em{display:inline-block;margin-top:9px;padding:6px 10px;border-radius:999px;background:#fff;color:#5a1a9c;font-weight:700;font-size:13px;white-space:nowrap}body.ny27 .sideapp em::after{content:none}
+ body.ny27 .sa-p{right:10px;top:16px;width:80px;height:150px;border-width:3px;border-radius:15px}
+}
+@media print{.appx,.mbapp,.sideapp{display:none}}
 /* ---------- iPhone layout ---------- */
 .tabbar,.msheet,.mblogo,.mbtitle{display:none}
 @media(min-width:721px) and (max-width:1100px){.band:has(.bandimg){grid-template-columns:1fr}.bandimg{width:100%;max-width:520px}}
@@ -1338,6 +1359,7 @@ body.editing .sec,body.editing #v-programs,body.editing .shotad{outline:1px dash
   <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
   <small>Jaguars Academy Elite Inc.</small>
   <div id="navlist" style="display:contents"></div>
+  <a class="sideapp" href="https://apps.apple.com/app/id6851706312" target="_blank" rel="noopener" aria-label="Get the Jaguars Team Hub app on the App Store"><img class="sa-i" src="media/app-icon.webp" alt="" width="40" height="40"><span class="sa-t"><b>Jaguars Team Hub</b><em>Get the app</em></span><span class="sa-p" aria-hidden="true"><img src="media/app-screen.webp" alt="" width="251" height="421"></span></a>
   <div class="foot"><b>●</b> Co-op City, Bronx<br>Building players since 2012</div>
  </nav>
  <section class="pane" id="pane">
@@ -2641,6 +2663,7 @@ function tabSync(){let h=location.hash.slice(1);if(!ROUTE[h])h='home';const top=
  document.querySelectorAll('#tabbar [data-tab]').forEach(b=>{const on=b.dataset.tab===top;b.classList.toggle('on',on);on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});
  $('tabmore').classList.toggle('on',!TABS.some(t=>t[0]===top));
  document.querySelectorAll('#msgrid [data-ms]').forEach(b=>b.classList.toggle('on',b.dataset.ms===h));
+ document.body.classList.toggle('athome',h==='home');
  $('mbtitle').textContent=(ROUTE[h].sub&&h!==top)?ROUTE[h].sub:ROUTE[top].title.split(' · ')[0]}
 setTimeout(()=>{buildTabs();tabSync()},0);
 $('mbmenu').onclick=()=>msOpen(true);
@@ -3122,7 +3145,7 @@ inner.prepend(el);
 const en=document.createElement('section');en.id='ny27end';en.className='nyp';en.setAttribute('aria-label','New Year message');
 en.innerHTML=`<canvas></canvas><div class="nyflags"></div><div aria-hidden="true">${bal('#3dff6e',40,'--x:2%;--b:4px',3)}${bal('#ff2e93',40,'--x:auto;--r:2%;--b:4px',2.6)}</div><div class="nyin"><span class="nyhny">New year. New goals. Same Jaguar heart.</span></div>`;inner.append(en);
 const sd=document.createElement('div');sd.id='nyside';sd.setAttribute('aria-hidden','true');sd.innerHTML=[['#ff2e93','2',8],['#ffb320','0',56],['#1fb6ff','2',104],['#3dff6e','7',152]].map(([k,t,x],i)=>bal(k,46,`--x:${x}px;--b:${i%2?0:12}px`,2.4+i*.3,'',t)).join('');
-const foot=document.querySelector('.side .foot');if(foot)foot.before(sd);
+const foot=document.querySelector('.side .sideapp')||document.querySelector('.side .foot');if(foot)foot.before(sd);
 document.querySelectorAll('.nyflags').forEach(f=>f.style.backgroundImage=flags);B.classList.add('ny27');
 const [c0,c1,c2]=el.querySelectorAll('canvas'),sky=c0.getContext('2d'),fw=c1.getContext('2d'),top=c2.getContext('2d'),big=el.querySelector('.nybig'),tl=[...el.querySelectorAll('.nytiles b')],drop=el.querySelector('#nydrop'),hny=el.querySelector('.nyhny');
 let W=0,H=0,home=false,P=[],R=[],C=[],raf=0,seen=true,last=0,next=0,tm=0,line=null,prac=0,party=0,lastBig='',T={},rang=Date.now()>=NEW,frameN=0;
