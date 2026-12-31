@@ -1504,7 +1504,7 @@ document.addEventListener('play',e=>{if(e.target.tagName==='VIDEO')document.quer
 
 /* ---------- news bulletin ---------- */
 let nI=0,nPaused=false,nT0=performance.now();const NDUR=6000;
-const NMAX=12,NHOME=6; /* NMAX: stories kept; NHOME: newest stories on the home page */
+const NMAX=100,NHOME=6; /* NMAX: stories kept; NHOME: newest stories on the home page */
 const newsSort=L=>L.map((x,i)=>[x,i]).sort((a,b)=>String(b[0].date||'').localeCompare(String(a[0].date||''))||((+b[0].ts||0)-(+a[0].ts||0))||(a[1]-b[1])).map(p=>p[0]);
 const NEWS=()=>newsSort(C.news).slice(0,NHOME);
 function renderNews(){const N=NEWS();if(nI>=N.length)nI=0;
@@ -2723,7 +2723,7 @@ function edRender(){const {key,draft,idx}=ED,S=SCH[key];const body=$('edbody');
  $('edtitle').textContent='Edit · '+S.label;
  if(S.list){
   const item=idx>=0?draft[idx]:null;
-  body.innerHTML=`<div class="edgrid"><div class="edlist"><button class="btn sm hot" id="edadd">+ Add new</button>${key==='news'?`<p class="note">The ${NHOME} newest stories show on the home page. All News keeps the ${NMAX} newest. Saving a new one removes the oldest.</p>`:''}<ol>${draft.map((it,i)=>`<li class="${i===idx?'cur':''}"><button class="edpick" data-pick="${i}">${esc(S.name(it))}</button><span><button data-mv="${i}" data-d="-1" aria-label="Move up" ${i===0?'disabled':''}>↑</button><button data-mv="${i}" data-d="1" aria-label="Move down" ${i===draft.length-1?'disabled':''}>↓</button><button data-del="${i}" aria-label="Remove ${esc(S.name(it))}">✕</button></span></li>`).join('')}</ol>${draft.length?'':'<p class="note">Nothing here yet.</p>'}</div>
+  body.innerHTML=`<div class="edgrid"><div class="edlist"><button class="btn sm hot" id="edadd">+ Add new</button>${key==='news'?`<p class="note">The ${NHOME} newest stories show on the home page. Older ones stay under All News, which holds up to ${NMAX}.</p>`:''}<ol>${draft.map((it,i)=>`<li class="${i===idx?'cur':''}"><button class="edpick" data-pick="${i}">${esc(S.name(it))}</button><span><button data-mv="${i}" data-d="-1" aria-label="Move up" ${i===0?'disabled':''}>↑</button><button data-mv="${i}" data-d="1" aria-label="Move down" ${i===draft.length-1?'disabled':''}>↓</button><button data-del="${i}" aria-label="Remove ${esc(S.name(it))}">✕</button></span></li>`).join('')}</ol>${draft.length?'':'<p class="note">Nothing here yet.</p>'}</div>
   <div class="edform">${item?S.f.map(f=>edField(f,item[f[0]],idx+'.'+f[0])).join(''):'<p class="note">Pick an item to edit, or add a new one.</p>'}</div></div>`;
  }else body.innerHTML=`<div class="edform">${S.f.map(f=>edField(f,draft[f[0]],f[0])).join('')}</div>`;
 }
@@ -2814,6 +2814,7 @@ body.nynew #ny27 .nytiles{display:none}body.nyprac #ny27 .nytiles{display:none}
 body.ny27 .menubar{border-bottom-color:#ffb320;box-shadow:0 1px 14px #ffb32066}
 body.ny27 .window{border-color:#ffb320aa;box-shadow:0 0 0 1px #000,0 40px 90px #000c,0 0 70px #ffb32044,0 0 130px #ff2e9333}
 body.nyparty .window,body.nyparty #ny27{animation:nyglow 1.2s ease-in-out infinite alternate}@keyframes nyglow{to{box-shadow:0 0 60px #ffb320cc,0 0 140px #ff2e9399}}
+@media(min-width:721px) and (max-width:1260px){body.nyhome #ny27 .nybtns button{padding:0 13px;font-size:14px}body.nyhome #ny27 .nybal.home{--w:58px!important;margin-bottom:-26px}}
 @media(max-width:1000px){body.nyhome #ny27 .nyin{padding-left:6%}body.nyhome #ny27 .nybal.edge{display:none}}
 @media(max-width:720px){body.ny27 .window{border-width:0}.nyp{border-radius:22px}
  #ny27 .nyin{min-height:0;padding:42px 10px 14px;flex-direction:column;gap:9px}#ny27 .nyhny{font-size:15px}#ny27 .nybig{font-size:30px}#ny27 .nybal.slim{display:none}
