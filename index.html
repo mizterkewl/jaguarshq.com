@@ -857,6 +857,26 @@ body.editing .sec,body.editing #v-programs,body.editing .shotad{outline:1px dash
 }
 @media(max-width:400px){.pphero .ppslides,.pphero .ppshade{height:300px}.pphero .ppdots{top:270px}.pphero .ppdots.ppcount{top:250px}}
 
+/* ---------- App promo: header button and strip above the footer ---------- */
+.mbapp{display:inline-flex;align-items:center;gap:7px;height:26px;padding:0 11px 0 4px;border-radius:999px;border:1px solid #1fb6ff99;background:#1fb6ff22;color:#fff;font:700 13px Rubik,system-ui,sans-serif;text-decoration:none;white-space:nowrap;flex:none}
+.mbapp img{width:18px;height:18px;border-radius:5px;display:block}.menubar .mbapp span{color:#fff}
+.mbapp:hover,.mbapp:focus-visible{background:#1fb6ff55;border-color:#1fb6ff}
+.appx{margin:44px 39px 0;padding:22px 26px;display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;border:1px solid #1fb6ff66;border-radius:22px;background:radial-gradient(120% 160% at 0 0,#1fb6ff2e,transparent 55%),radial-gradient(120% 160% at 100% 100%,#ff2e9330,transparent 55%),#0a0d14;box-shadow:0 0 26px #1fb6ff22}
+.appx-ic{width:92px;height:92px;border-radius:21px;display:block;box-shadow:0 0 18px #ff2e9355}
+.appx h2{margin:0 0 6px;font:400 24px/1.15 Bungee,Orbitron,sans-serif;color:#fff}
+.appx p{margin:0;font-size:16px;line-height:1.45;color:#e6e9f2}.appx small{display:block;margin-top:6px;font-size:14px;color:var(--mute)}
+.appx-b{display:block;padding:14px;border-radius:12px}.appx-b img{display:block;width:168px;height:56px}
+.appx-b.tx{padding:14px 22px;border-radius:999px;background:#fff;color:#06070b;font:700 16px Rubik,system-ui,sans-serif;text-decoration:none;text-align:center}
+@media(max-width:720px){
+ .mbapp{height:36px;padding:0 11px;font-size:14px}.mbapp img{display:none}
+ header.menubar{gap:8px}.menubar #mclock{display:none}.menubar .mblogo,.menubar .mbmenu{flex:none}
+ .menubar .mbtitle{color:#fff;text-shadow:none;font-size:12px;line-height:1.2;white-space:normal;max-width:none;flex:0 1 auto;min-width:0}.menubar .sp{min-width:0}
+ .appx{margin:36px 16px 0;padding:20px 18px;grid-template-columns:auto 1fr;gap:14px 16px}
+ .appx-ic{width:72px;height:72px;border-radius:17px}.appx h2{font-size:20px}.appx p{font-size:15px}
+ .appx-b{grid-column:1/-1;justify-self:center;padding:8px 14px}
+}
+@media(max-width:380px){header.menubar{gap:7px;padding-left:10px;padding-right:10px}.menubar .mbtitle{font-size:11px}.mbapp{padding:0 9px;font-size:13px}.menubar .mbmenu{padding:0 10px;font-size:13px}}
+@media print{.appx,.mbapp{display:none}}
 /* ---------- iPhone layout ---------- */
 .tabbar,.msheet,.mblogo,.mbtitle{display:none}
 @media(min-width:721px) and (max-width:1100px){.band:has(.bandimg){grid-template-columns:1fr}.bandimg{width:100%;max-width:520px}}
@@ -1308,7 +1328,7 @@ body.editing .sec,body.editing #v-programs,body.editing .shotad{outline:1px dash
 <div class="grid3d" aria-hidden="true"></div><canvas id="fx" aria-hidden="true"></canvas>
 <div class="wall" aria-hidden="true"><svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke-width="2"><path d="M-50 640 L380 120 L420 160 L60 700Z" stroke="#ff2e93" opacity=".35"/><path d="M820 -40 L1260 420 L1220 470 L780 20Z" stroke="#1fb6ff" opacity=".4"/><path d="M900 820 L1150 520 L1180 548 L940 840Z" stroke="#ffb320" opacity=".35"/><path d="M120 -30 L300 200 L270 225 L90 0Z" stroke="#3dff6e" opacity=".3"/></g></svg></div>
 
-<header class="menubar"><img class="mblogo" src="jae-logo.jpg" alt=""><b>JAE</b><span class="mbtitle" id="mbtitle">Home</span><span>File</span><span class="hide">View</span><span class="hide">Team</span><span class="hide">Help</span><div class="sp"></div><button class="mbmenu" id="mbmenu" aria-haspopup="dialog" aria-controls="msheet">☰ Menu</button><button class="editbtn" id="editbtn" hidden aria-pressed="false">Edit site</button><span id="mclock"></span></header>
+<header class="menubar"><img class="mblogo" src="jae-logo.jpg" alt=""><b>JAE</b><span class="mbtitle" id="mbtitle">Home</span><span>File</span><span class="hide">View</span><span class="hide">Team</span><span class="hide">Help</span><div class="sp"></div><a class="mbapp" href="https://apps.apple.com/app/id6851706312" target="_blank" rel="noopener" aria-label="Get the Jaguars Team Hub app on the App Store"><img src="media/app-icon.webp" alt="" width="20" height="20"><span>Get the app</span></a><button class="mbmenu" id="mbmenu" aria-haspopup="dialog" aria-controls="msheet">☰ Menu</button><button class="editbtn" id="editbtn" hidden aria-pressed="false">Edit site</button><span id="mclock"></span></header>
 
 <nav class="tabbar" id="tabbar" aria-label="Main sections"></nav>
 <div class="msheet" id="msheet" aria-hidden="true"><div class="msback" data-msclose></div><div class="mspanel" role="dialog" aria-modal="true" aria-label="All pages"><div class="msgrab"></div><div class="mshead"><img src="jae-logo.jpg" alt=""><div><b>Jaguars Academy Elite Inc.</b><span>Co-op City, Bronx · since 2012</span></div><button class="msx" data-msclose aria-label="Close menu">×</button></div><div class="msgrid" id="msgrid"></div></div></div>
@@ -1464,6 +1484,11 @@ body.editing .sec,body.editing #v-programs,body.editing .shotad{outline:1px dash
   </article>
 
   </div>
+  <section class="appx" id="appx" aria-labelledby="appxh">
+   <img class="appx-ic" src="media/app-icon.webp" alt="" width="92" height="92" loading="lazy">
+   <div class="appx-t"><h2 id="appxh">Jaguars Team Hub</h2><p>Follow the Jaguars all season: schedules, box scores, player stats, photos and news.</p><small>Free, with no ads. For iPhone and iPad.</small></div>
+   <a class="appx-b" href="https://apps.apple.com/app/id6851706312" target="_blank" rel="noopener"><img src="https://toolbox.marketingtools.apple.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download on the App Store" width="168" height="56" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('tx');this.replaceWith('Get it on the App Store')"></a>
+  </section>
   <footer class="sfoot" id="sfoot"></footer>
  </section>
 </div>
@@ -1546,7 +1571,7 @@ const C={
   {img:'',big:'3',title:'College destinations',text:"Alumni at St. John's, Seton Hall and Iona.",k:'#1fb6ff'},
   {img:'',big:'14',title:'Years in Co-op City',text:'Founded 2012. 14th anniversary celebrated at Orchard Beach.',k:'#ffb320'}],
  news:[
-  ['2026-12-28','New app','#1fb6ff','The Jaguars Team Hub app is here','Our free team app is now on the App Store for iPhone and iPad. Follow the schedule, rosters, box scores, stats, photos and team news in one place. Search for Jaguars Academy Elite or use the download link in the full story.','','',false,['media/news-app.jpg'],'The Team Hub app is here. Free on the App Store, search Jaguars Academy Elite'],
+  ['2026-12-28','New app','#1fb6ff','The Jaguars Team Hub app is here','Our free team app is now on the App Store for iPhone and iPad. Follow the schedule, rosters, box scores, stats, photos and team news in one place. Search for Jaguars Team Hub or use the download link in the full story.','','',false,['media/news-app.jpg'],'The Team Hub app is here. Free on the App Store, search Jaguars Team Hub'],
   ['2026-12-23','Site news','#ff2e93','The Jaguars forum is open','We opened a forum for the Jaguars family and anyone who loves youth basketball in New York. Talk high school hoops, AAU, camps, college recruiting and sneakers, and catch up on Jaguars news.','','',false,['media/news-forum.jpg'],'The Jaguars forum is open at jaeinc.forumotion.com'],
   ['2026-12-13','Post-Grad','#ffb320','One Last Summer Together as Jaguars','The new Jaguars Post-Grad team gives our alumni ages 18–20 in a post-grad or gap year one last chance to suit up together in front of college coaches. Starting in June 2027, we plan to compete at college elite camps across the Northeast. Coaches will get to see how our players defend, share the ball and make each other better. Interested in a roster spot? Let us know now.','','',true],
   ['2026-12-14','Big game','#ffb320','Manuel Akomea leads CSEE past FASNY','Manuel Akomea led the CSEE Owls with 12 points in a 52–36 home win over FASNY to open league play.','','',false,['media/news-csee-fasny-game.jpg','media/news-csee-fasny-gameday.jpg'],'CSEE Owls vs. FASNY, December 14'],
@@ -1658,7 +1683,7 @@ const nSlug=n=>String((n.date||'')+'-'+(n.title||'')).toLowerCase().replace(/[^a
 const nPics=n=>(n.img&&n.img.length)?n.img:n.postGrad?['jaguars-post-grad.webp']:(n.pid&&pById(n.pid)&&pById(n.pid).photo)?[src(pById(n.pid).photo)]:[];
 /* Longer write-ups for the full story page, keyed by headline. */
 const NEWSX={
- 'The Jaguars Team Hub app is here':{more:['The Jaguars Team Hub is now on the App Store for iPhone and iPad. Look for it under the name Jaguars Academy Elite.','Players, families and fans can follow the practice and game schedule, rosters and player pages, box scores, season and high school stats, photos, video highlights and team news. You will also find tryout dates, a link to player registration, and reminders and links for college planning.','The app is free, with no ads, and you do not need an account to follow the team. It needs iOS or iPadOS 18 or later.'],link:'https://apps.apple.com/us/app/jaguars-academy-elite/id6851706312',linkLabel:'Download on the App Store ↗'},
+ 'The Jaguars Team Hub app is here':{more:['The Jaguars Team Hub is now on the App Store for iPhone and iPad. Look for it under the name Jaguars Team Hub.','Players, families and fans can follow the practice and game schedule, rosters and player pages, box scores, season and high school stats, photos, video highlights and team news. You will also find tryout dates, a link to player registration, and reminders and links for college planning.','The app is free, with no ads, and you do not need an account to follow the team. It needs iOS or iPadOS 18 or later.'],link:'https://apps.apple.com/app/id6851706312',linkLabel:'Download on the App Store ↗'},
  'The Jaguars forum is open':{more:['We opened a forum for the Jaguars family and anyone who loves youth basketball in New York.','You will find boards for New York high school hoops, AAU, middle school and youth leagues, college recruiting, camps and showcases, eligibility, sneakers and more. There is a photo gallery too.','Anyone can read. To post, make a free account, read the forum rules first, then say hello in Introduce Yourself.'],link:'https://jaeinc.forumotion.com/',linkLabel:'Visit the forum ↗'},
  'Manuel Akomea leads CSEE past FASNY':{more:['Jaguar Manuel Akomea led the CSEE Owls in scoring with 12 points as they beat FASNY 52–36 at home on December 14 to open league play. He added 3 assists, a steal and a block.','The win improves the Owls to 5–1 on the season.','Photos: CSEE Owls Athletics (@csee_owls_athletics).'],link:'https://www.instagram.com/p/Dg8mkgfKkuy/'},
  'Two new Jaguars sponsored athletes':{more:['Mickael Akomea and Nathanael Asefa are the newest Jaguars sponsored athletes. Each picked up a new pair of Jordans, just in time for Christmas.','Our sponsored athlete program, run with our partner GoodSports, takes the cost of sneakers and gear off players and their families so they can focus on school and basketball.'],link:'https://www.instagram.com/p/Dg_aFfQoqdk/'},
